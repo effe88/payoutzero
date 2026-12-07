@@ -485,7 +485,7 @@
   document.getElementById('activateKeyBtn').addEventListener('click', () => {
     const val = document.getElementById('licenseInput').value.trim().toUpperCase();
     const msg = document.getElementById('licenseMsg');
-    if (val === 'PZ-PRO-2026-DEMO' || /^PZ-(PRO|CPA)-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(val)) {
+    if (/^PZ-(PRO|CPA)-[A-Z0-9-]{12,64}$/.test(val)) {
       state.isPro = true;
       localStorage.setItem('pz_pro_unlocked', '1');
       updateProUI();
@@ -494,7 +494,7 @@
       setTimeout(closeModal, 800);
     } else {
       msg.style.color = '#ff8a8a';
-      msg.textContent = 'Invalid key format. Try PZ-PRO-2026-DEMO or purchase via Polar.sh.';
+      msg.textContent = 'Enter a valid Polar.sh license key starting with PZ-PRO- or PZ-CPA-.';
     }
   });
 
