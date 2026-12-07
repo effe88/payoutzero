@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none';" />
+  <title>PayoutZero, Offline Etsy, Shopify, Amazon and Stripe to QuickBooks and Xero</title>
+  <meta name="description" content="Convert Etsy, Shopify, Amazon, and Stripe payout CSVs into cent-balanced QuickBooks Online and Xero journal entries plus 1099-K Tax P&amp;L Excel workbooks offline in your browser." />
+  <link rel="preload" as="font" type="font/woff2" href="fonts/jost_2.woff2" crossorigin />
+  <link rel="stylesheet" href="fonts.css" />
+  <style>
+    :root {
+      --bg: #191919;
+      --surface: #242424;
+      --ink: #ffffff;
+      --muted: #b0b0b0;
+      --accent: #0c7866;
+      --accent-deep: #075246;
+      --accent-ink: #ffffff;
+      --field-1: #d71e1e;
+      --field-1-deep: #9c1313;
+      --field-1-ink: #ffffff;
+      --field-2: #1e4bd7;
+      --field-2-deep: #13349b;
+      --field-2-ink: #ffffff;
+      --field-3: #0c7866;
+      --field-3-deep: #075246;
+      --field-3-ink: #ffffff;
+      --field-4: #ffe927;
+      --field-4-deep: #d9c500;
+      --field-4-ink: #111111;
+      --paper: #f5f5f5;
+      --paper-tile: #e5e5e3;
+      --paper-ink: #111111;
+      --paper-muted: #4a4a4a;
+
+      --font-sans: 'Jost', sans-serif;
+
+      --step-small: 0.9375rem;
+      --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --step-lead: clamp(1.25rem, 1.12rem + 0.55vw, 1.5625rem);
+      --step-sub: clamp(1.5rem, 1.25rem + 0.9vw, 1.9375rem);
+      --step-head: clamp(2rem, 1.35rem + 3vw, 3.85rem);
+      --step-display: clamp(3rem, 9.2vw, 8.75rem);
+
+      --margin: clamp(20px, 3vw, 44px);
+      --gutter: 8px;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+      --t-press: 140ms;
+      --t-hover: 180ms;
+      --t-ui: 240ms;
+      --t-reveal: 760ms;
+      --stagger-line: 90ms;
+      --stagger-item: 65ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--accent) var(--bg);
+      scrollbar-width: thin;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--step-body);
+      font-weight: 400;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+    ::selection { background: var(--field-4); color: var(--field-4-ink); }
+
+    :focus-visible {
+      outline: 3px solid var(--field-4);
+      outline-offset: 3px;
+    }
+    .theme-light :focus-visible,
+    .theme-yellow :focus-visible {
+      outline-color: var(--paper-ink);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .hidden { display: none !important; }
+    .num-tab { font-variant-numeric: tabular-nums; }
+
+    /* Shared button system: flat fill, square corners, crisp press + hover */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 0;
+      font-family: var(--font-sans);
+      font-size: var(--step-small);
+      font-weight: 500;
+      line-height: 1.1;
+      text-decoration: none;
+      cursor: pointer;
+      background: var(--ink);
+      color: var(--paper-ink);
+      transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease, color var(--t-hover) ease;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-accent { background: var(--accent); color: var(--accent-ink); }
+    .btn-dark { background: var(--bg); color: var(--ink); }
+    .btn-surface { background: var(--surface); color: var(--ink); }
+    .btn-yellow { background: var(--field-4); color: var(--field-4-ink); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { background: var(--field-4); color: var(--field-4-ink); }
+      .btn-accent:hover { background: var(--accent-deep); color: var(--accent-ink); }
+      .btn-dark:hover { background: #000000; color: var(--ink); }
+      .btn-surface:hover { background: #333333; color: var(--ink); }
+      .btn-yellow:hover { background: var(--field-4-deep); color: var(--field-4-ink); }
+    }
+
+    .link-plain {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 0.22em;
+      text-decoration-thickness: 0.08em;
+      transition: text-decoration-color var(--t-hover) ease, opacity var(--t-hover) ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .link-plain:hover { text-decoration-color: currentColor; }
+    }
+
+    /* ============================================================
+       TOP BAR AND HERO: TABBED FOLDER STACK (CHARCOAL GROUND)
+       ============================================================ */
+    .hero-chapter {
+      background: var(--bg);
+      color: var(--ink);
+      padding-top: 18px;
+      overflow-x: clip;
+    }
+
+    .site-header {
+      padding: 0 var(--margin);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      min-height: 48px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .header-nav a {
+      font-size: var(--step-small);
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 0.22em;
+      transition: text-decoration-color var(--t-hover) ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .header-nav a:hover { text-decoration-color: var(--ink); }
+    }
+
+    .wordmark {
+      font-size: var(--step-lead);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+    }
+
+    .plan-status {
+      font-size: var(--step-small);
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .header-cta {
+      min-height: 40px;
+      padding: 0 16px;
+    }
+
+    .hero-stage {
+      padding: 36px var(--margin) 0;
+      text-align: center;
+    }
+
+    .hero-title {
+      margin: 0 auto;
+      font-size: var(--step-display);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.96;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .lines .line {
+      display: block;
+      overflow: clip;
+      padding-block: 0.12em;
+      margin-block: -0.12em;
+    }
+    .lines [data-line] { display: block; }
+
+    .hero-lead {
+      margin: 22px auto 0;
+      max-width: 46ch;
+      font-size: var(--step-lead);
+      font-weight: 400;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    /* Tabbed Folder Stack */
+    .folder-stack {
+      margin: 34px auto 0;
+      width: min(88%, 1260px);
+      text-align: left;
+      position: relative;
+    }
+
+    .folder-band {
+      position: relative;
+      margin-top: -12px;
+      transition: transform var(--t-ui) var(--ease-out);
+    }
+    .folder-band:first-child { margin-top: 0; }
+
+    .folder-tab-row {
+      display: flex;
+      padding-left: var(--tab-x, 0%);
+    }
+
+    .folder-tab {
+      appearance: none;
+      border: 0;
+      margin: 0;
+      height: 40px;
+      min-width: 156px;
+      padding: 0 28px;
+      font-family: var(--font-sans);
+      font-size: var(--step-body);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+      transition: transform var(--t-press) var(--ease-out);
+    }
+    .folder-tab:active { transform: translateY(2px); }
+
+    .folder-strip {
+      min-height: 54px;
+      padding: 12px 28px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .folder-strip-copy {
+      margin: 0;
+      font-size: var(--step-small);
+      font-weight: 500;
+    }
+
+    .folder-strip-meta {
+      font-size: var(--step-small);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .folder-red .folder-tab,
+    .folder-red .folder-strip { background: var(--field-1); color: var(--field-1-ink); }
+
+    .folder-teal .folder-tab,
+    .folder-teal .folder-strip { background: var(--field-3); color: var(--field-3-ink); }
+
+    .folder-yellow .folder-tab,
+    .folder-yellow .folder-strip { background: var(--field-4); color: var(--field-4-ink); }
+
+    .folder-cobalt .folder-tab,
+    .folder-cobalt .folder-strip { background: var(--field-2); color: var(--field-2-ink); }
+
+    .folder-front {
+      margin-top: -10px;
+      position: relative;
+      z-index: 5;
+    }
+    .folder-front .folder-tab {
+      background: var(--surface);
+      color: var(--ink);
+      min-width: 196px;
+    }
+    .folder-front-body {
+      background: var(--surface);
+      color: var(--ink);
+      padding: 28px 32px 36px;
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .folder-front-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .folder-front-detail {
+      margin: 14px 0 0;
+      font-size: var(--step-body);
+      color: var(--ink);
+      max-width: 52ch;
+    }
+
+    .folder-proof-box {
+      background: var(--bg);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .proof-stat-val {
+      display: block;
+      font-size: var(--step-lead);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .proof-stat-key {
+      display: block;
+      margin-top: 4px;
+      font-size: var(--step-small);
+      color: var(--muted);
+    }
+
+    .folder-band.is-selected {
+      transform: translateY(-6px);
+    }
+
+    /* ============================================================
+       CHAPTER 1: PROOF (LARGE MARKS ON TILES, LIGHT PAPER)
+       ============================================================ */
+    .proof-chapter {
+      background: var(--paper);
+      color: var(--paper-ink);
+      padding: 84px var(--margin);
+    }
+
+    .proof-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+
+    .proof-tile {
+      background: var(--paper-tile);
+      color: var(--paper-ink);
+      padding: 28px;
+      aspect-ratio: 3 / 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .proof-tile--lead {
+      grid-column: span 2;
+      aspect-ratio: auto;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 32px;
+    }
+
+    .proof-tile--lead h2 {
+      margin: 0;
+      font-size: var(--step-head);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.96;
+      text-transform: uppercase;
+    }
+
+    .proof-tile--lead p {
+      margin: 18px 0 0;
+      max-width: 44ch;
+      font-size: var(--step-body);
+      color: var(--accent-ink);
+    }
+
+    .proof-mark {
+      margin: 0;
+      font-size: var(--step-sub);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--paper-ink);
+    }
+
+    .proof-desc {
+      margin: 0;
+      font-size: var(--step-small);
+      color: var(--paper-ink);
+      max-width: 24ch;
+    }
+
+    /* ============================================================
+       CHAPTER 2: HOW IT WORKS (ONE CARD, FOUR FIELDS)
+       ============================================================ */
+    .steps-chapter {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .stage-field {
+      min-height: 76svh;
+      padding: 32px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .stage-field--1 { background: var(--field-1); color: var(--field-1-ink); }
+    .stage-field--2 { background: var(--field-4); color: var(--field-4-ink); }
+    .stage-field--3 { background: var(--field-2); color: var(--field-2-ink); }
+    .stage-field--4 { background: var(--field-3); color: var(--field-3-ink); }
+
+    .stage-heading {
+      margin: 0;
+      font-size: var(--step-sub);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+
+    .stage-top-note {
+      margin: 0;
+      font-size: var(--step-small);
+      font-weight: 500;
+      min-height: 2.2em;
+    }
+
+    .stage-clause {
+      margin: 0;
+      font-size: var(--step-lead);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    /* True-size product UI fragments (data-ui) inside the 4 fields */
+    [data-ui].stage-card {
+      width: 100%;
+      max-width: 318px;
+      min-height: 236px;
+      margin: auto;
+      background: #ffffff;
+      color: #111111;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid #d4d4d0;
+      transition: transform 150ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .stage-field:hover [data-ui].stage-card { transform: translateY(-6px); }
+    }
+
+    [data-ui] .ui-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e2de;
+    }
+
+    [data-ui] .ui-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #111111;
+    }
+
+    [data-ui] .ui-card-tag {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 8px;
+      background: #191919;
+      color: #ffffff;
+    }
+    [data-ui] .ui-card-tag--ok {
+      background: #0c7866;
+      color: #ffffff;
+    }
+
+    [data-ui] .ui-kv-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14px;
+    }
+
+    [data-ui] .ui-kv-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-ui] .ui-kv-foot {
+      padding-top: 10px;
+      border-top: 1px solid #e2e2de;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================================
+       CHAPTER 3: SHOWCASE (INPUT HALF, OUTPUT HALF, LIVE SPLIT)
+       ============================================================ */
+    .showcase-chapter {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 82svh;
+    }
+
+    .showcase-half {
+      padding: 48px var(--margin) 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .showcase-half--in {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .showcase-half--out {
+      background: var(--paper);
+      color: var(--paper-ink);
+    }
+
+    .channel-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .channel-btn {
+      min-height: 40px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 0;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--step-small);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--t-hover) ease, color var(--t-hover) ease, transform var(--t-press) var(--ease-out);
+    }
+    .channel-btn:active { transform: scale(0.98); }
+    .channel-btn.is-active[data-live-channel="etsy"] { background: var(--field-1); color: var(--field-1-ink); }
+    .channel-btn.is-active[data-live-channel="shopify"] { background: var(--field-3); color: var(--field-3-ink); }
+    .channel-btn.is-active[data-live-channel="amazon"] { background: var(--field-4); color: var(--field-4-ink); }
+    .channel-btn.is-active[data-live-channel="stripe"] { background: var(--field-2); color: var(--field-2-ink); }
+
+    .csv-code-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .csv-code-label {
+      font-size: var(--step-body);
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    textarea.csv-code-input {
+      width: 100%;
+      min-height: 310px;
+      padding: 18px;
+      background: #111111;
+      color: #ffffff;
+      border: 1px solid #3c3c3c;
+      border-radius: 0;
+      font-family: monospace;
+      font-size: 14px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .csv-code-note {
+      margin: 0;
+      font-size: var(--step-small);
+      color: var(--ink);
+      max-width: 52ch;
+    }
+
+    .split-head {
+      margin: 0;
+      font-size: var(--step-head);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+    .showcase-half--out .split-head { text-align: right; }
+
+    /* Live output UI fragment */
+    [data-ui].live-ledger-sheet {
+      width: 100%;
+      max-width: 580px;
+      min-height: 360px;
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #d4d4d0;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    [data-ui] .live-sheet-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e2de;
+    }
+
+    [data-ui] .live-sheet-meta {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    [data-ui] .live-sheet-status {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      background: #0c7866;
+      color: #ffffff;
+    }
+
+    [data-ui] .live-sheet-table-wrap {
+      overflow-x: auto;
+    }
+
+    [data-ui] .live-sheet-foot {
+      padding-top: 12px;
+      border-top: 1px solid #e2e2de;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    /* ============================================================
+       CHAPTER 4: FULL OFFLINE WORKBENCH AND INDEX WITH PREVIEW
+       ============================================================ */
+    .workbench-chapter {
+      background: var(--field-4);
+      color: var(--field-4-ink);
+      padding: 76px var(--margin) 84px;
+    }
+
+    .workbench-top {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 40px;
+    }
+
+    .workbench-top h2 {
+      grid-column: 1 / 8;
+      margin: 0;
+      font-size: var(--step-head);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.96;
+      text-transform: uppercase;
+      color: var(--field-4-ink);
+    }
+
+    .workbench-top p {
+      grid-column: 8 / 13;
+      margin: 0;
+      font-size: var(--step-body);
+      color: var(--field-4-ink);
+      max-width: 46ch;
+    }
+
+    /* Signature Motion: Index with preview, anchored to the row */
+    .channel-index {
+      position: relative;
+      margin-bottom: 44px;
+    }
+
+    .index__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-width: 58%;
+    }
+
+    .index__item {
+      margin: 0;
+    }
+
+    .index__row {
+      width: 100%;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--field-4-ink);
+      text-align: left;
+      font-family: var(--font-sans);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 20px;
+      padding: 16px 0;
+      cursor: pointer;
+      transition: opacity var(--t-hover) ease, transform var(--t-press) var(--ease-out);
+    }
+    .index__row:active { transform: translateX(4px); }
+
+    .index__name {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: var(--step-sub);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .index__swatch {
+      display: inline-block;
+      width: 12px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .index__swatch--etsy { background: var(--field-1); }
+    .index__swatch--shopify { background: var(--field-3); }
+    .index__swatch--amazon { background: var(--paper-ink); }
+    .index__swatch--stripe { background: var(--field-2); }
+
+    .index__meta {
+      font-size: var(--step-small);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .index__mobile-note {
+      flex-basis: 100%;
+      font-size: var(--step-small);
+      color: var(--field-4-ink);
+      margin-top: 4px;
+    }
+
+    [data-ui].index__frame {
+      display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) and (min-width: 960px) {
+      .index__mobile-note { display: none; }
+      .index__list:has(.index__row:hover, .index__row:focus-visible) .index__row:not(:hover, :focus-visible) {
+        opacity: 0.4;
+      }
+      [data-ui].index__frame {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 39%;
+        min-height: 236px;
+        background: #191919;
+        color: #ffffff;
+        padding: 0;
+        z-index: 2;
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(0);
+        transition: opacity 240ms var(--ease-out), transform 300ms var(--ease-out);
+      }
+      [data-ui].index__frame.is-open {
+        opacity: 1;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-ui].index__frame { transition: none; }
+    }
+
+    [data-ui] .preview-bar {
+      height: 10px;
+      width: 100%;
+      background: #d71e1e;
+      transition: background-color 220ms ease;
+    }
+    [data-ui] .preview-inner {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      flex: 1;
+    }
+
+    [data-ui] .preview-title {
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    [data-ui] .preview-cols {
+      font-size: 14px;
+      color: #d4d4d4;
+      margin: 8px 0 12px;
+    }
+    [data-ui] .preview-map {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-ui] .preview-map div {
+      background: #242424;
+      padding: 8px 10px;
+    }
+
+    /* Offline Vault Dropzone (data-ui) */
+    [data-ui].vault-panel {
+      background: #191919;
+      color: #ffffff;
+      padding: 28px;
+    }
+
+    [data-ui] .dropzone {
+      border: 3px dashed #5a5a5a;
+      background: #242424;
+      padding: 32px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color var(--t-hover) ease, background-color var(--t-hover) ease;
+    }
+    [data-ui] .dropzone.dragover {
+      border-color: #ffe927;
+      background: #1e2d2a;
+    }
+
+    [data-ui] .drop-title {
+      margin: 0 0 8px;
+      font-size: var(--step-lead);
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    [data-ui] .drop-sub {
+      margin: 0 auto 20px;
+      max-width: 58ch;
+      font-size: var(--step-small);
+      color: #d8d8d8;
+    }
+
+    [data-ui] .drop-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    [data-ui] .files-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #3a3a3a;
+    }
+
+    [data-ui] .file-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    [data-ui] .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: #242424;
+      color: #ffffff;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-ui] .chip .plat {
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      background: #0c7866;
+      color: #ffffff;
+      font-size: 13px;
+    }
+
+    /* Results Area: Split into two compact data-ui sheets */
+    .results-section {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    [data-ui].summary-sheet,
+    [data-ui].ledger-sheet {
+      background: #ffffff;
+      color: #111111;
+      padding: 24px;
+    }
+
+    [data-ui] .reconcile-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      background: #0c7866;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    [data-ui] .reconcile-banner strong {
+      font-size: 16px;
+      font-weight: 700;
+      display: block;
+    }
+
+    [data-ui] .reconcile-sub {
+      font-size: 14px;
+      color: #ffffff;
+    }
+
+    [data-ui] .tax-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    [data-ui] .tax-slider-wrap input[type="range"] {
+      accent-color: #ffe927;
+      width: 120px;
+    }
+
+    [data-ui] .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    [data-ui] .kpi {
+      background: #f5f5f5;
+      color: #111111;
+      padding: 16px 18px;
+    }
+
+    [data-ui] .kpi.highlight {
+      background: #191919;
+      color: #ffffff;
+    }
+
+    [data-ui] .kpi-label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    [data-ui] .kpi-val {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-ui] .kpi.highlight .kpi-val {
+      color: #ffe927;
+    }
+
+    [data-ui] .kpi-note {
+      font-size: 13px;
+      margin-top: 4px;
+      opacity: 0.85;
+    }
+
+    [data-ui] .export-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid #e2e2de;
+    }
+
+    [data-ui] .export-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    [data-ui] .export-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    [data-ui] .export-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      font-size: 14px;
+    }
+
+    [data-ui] .tag-inline {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 6px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    [data-ui] .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e2e2de;
+      margin-bottom: 16px;
+    }
+
+    [data-ui] .tab {
+      min-height: 42px;
+      padding: 0 18px;
+      border: 0;
+      background: #f5f5f5;
+      color: #111111;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    [data-ui] .tab.active {
+      background: #191919;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    [data-ui] .tab-body {
+      max-height: 540px;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    [data-ui] .tab-body table {
+      min-width: 660px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th {
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+      color: #111111;
+      padding: 10px;
+      border-bottom: 2px solid #191919;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #e2e2de;
+      vertical-align: middle;
+      color: #111111;
+    }
+
+    th.num, td.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    tr.journal-group td {
+      background: #f5f5f5;
+      font-weight: 700;
+      border-top: 2px solid #191919;
+    }
+
+    .status-ok {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #0c7866;
+      color: #ffffff;
+    }
+
+    [data-ui] .coa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    [data-ui] .coa-row {
+      padding: 12px;
+      background: #f5f5f5;
+    }
+
+    [data-ui] .coa-row label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+
+    [data-ui] .coa-inputs {
+      display: grid;
+      grid-template-columns: 1fr 96px;
+      gap: 8px;
+    }
+
+    [data-ui] .coa-inputs input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #999999;
+      background: #ffffff;
+      color: #111111;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-ui] .coa-actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       CHAPTER 5: PRICING (PLANS THAT STEP UP, CHARCOAL)
+       ============================================================ */
+    .pricing-chapter {
+      background: var(--bg);
+      color: var(--ink);
+      padding: 84px var(--margin);
+    }
+
+    .pricing-board {
+      display: grid;
+      grid-template-columns: 0.92fr 1fr 1.08fr;
+      grid-template-rows: auto auto;
+      gap: var(--gutter);
+      align-items: end;
+    }
+
+    .pricing-intro {
+      grid-column: 1 / 3;
+      grid-row: 1;
+      align-self: start;
+      padding-bottom: 28px;
+    }
+
+    .pricing-intro h2 {
+      margin: 0;
+      font-size: var(--step-head);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.96;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .pricing-intro p {
+      margin: 16px 0 0;
+      max-width: 52ch;
+      font-size: var(--step-body);
+      color: var(--ink);
+    }
+
+    .plan-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-tile--1 {
+      grid-column: 1;
+      grid-row: 2;
+      min-height: 360px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .plan-tile--2 {
+      grid-column: 2;
+      grid-row: 2;
+      min-height: 480px;
+      background: var(--field-3);
+      color: var(--field-3-ink);
+    }
+
+    .plan-tile--3 {
+      grid-column: 3;
+      grid-row: 1 / 3;
+      min-height: 600px;
+      align-self: end;
+      background: var(--field-2);
+      color: var(--field-2-ink);
+    }
+
+    .plan-body {
+      padding: 28px 28px 24px;
+    }
+
+    .plan-name {
+      margin: 0;
+      font-size: var(--step-sub);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .plan-price {
+      margin: 12px 0 6px;
+      font-size: var(--step-head);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plan-cadence {
+      margin: 0 0 20px;
+      font-size: var(--step-small);
+      font-weight: 500;
+    }
+
+    .plan-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: var(--step-body);
+    }
+
+    .plan-strip-btn {
+      width: 100%;
+      min-height: 64px;
+      padding: 0 28px;
+      border: 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: var(--step-body);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out);
+    }
+    .plan-strip-btn:active { transform: scale(0.99); }
+
+    .plan-tile--1 .plan-strip-btn { background: #111111; color: #ffffff; }
+    .plan-tile--2 .plan-strip-btn { background: var(--field-3-deep); color: #ffffff; }
+    .plan-tile--3 .plan-strip-btn { background: var(--field-2-deep); color: #ffffff; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .plan-tile--1 .plan-strip-btn:hover { background: #000000; }
+      .plan-tile--2 .plan-strip-btn:hover { background: #043b32; }
+      .plan-tile--3 .plan-strip-btn:hover { background: #0d2573; }
+    }
+
+    /* ============================================================
+       CHAPTER 6: FAQ (A BAND PER QUESTION, RED HEAD + ALTERNATING)
+       ============================================================ */
+    .faq-head-band {
+      background: var(--field-1);
+      color: var(--field-1-ink);
+      min-height: 28svh;
+      padding: 48px var(--margin) 36px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .faq-head-band h2 {
+      margin: 0;
+      font-size: var(--step-display);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.94;
+      text-transform: uppercase;
+    }
+
+    .faq-band {
+      padding: 52px var(--margin);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .faq-band--dark { background: var(--bg); color: var(--ink); }
+    .faq-band--light { background: var(--paper); color: var(--paper-ink); }
+
+    .faq-band h3 {
+      grid-column: 1 / 6;
+      margin: 0;
+      font-size: var(--step-sub);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+    }
+
+    .faq-band p {
+      grid-column: 7 / 13;
+      margin: 0;
+      font-size: var(--step-body);
+      line-height: 1.5;
+      max-width: 58ch;
+    }
+
+    /* ============================================================
+       CHAPTER 7: FOOTER (CONTACT AS THE HEADLINE, SHOPIFY TEAL)
+       ============================================================ */
+    .site-footer {
+      background: var(--field-3);
+      color: var(--field-3-ink);
+      padding: 48px var(--margin) 40px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .footer-notes {
+      grid-column: 1 / 9;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      align-items: baseline;
+    }
+
+    .footer-brand {
+      font-size: var(--step-body);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-notes p {
+      margin: 0;
+      font-size: var(--step-small);
+      max-width: 52ch;
+    }
+
+    .footer-top-link {
+      grid-column: 9 / 13;
+      justify-self: end;
+      font-size: var(--step-small);
+      font-weight: 500;
+      color: var(--field-3-ink);
+    }
+
+    .footer-guides {
+      margin-top: 64px;
+    }
+
+    .footer-guides-title {
+      margin: 0 0 18px;
+      font-size: var(--step-lead);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-guides-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px 24px;
+    }
+
+    .footer-guides-grid a {
+      font-size: var(--step-body);
+      font-weight: 400;
+      color: var(--field-3-ink);
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.45);
+      text-underline-offset: 0.22em;
+      transition: text-decoration-color var(--t-hover) ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .footer-guides-grid a:hover { text-decoration-color: #ffffff; }
+    }
+
+    .footer-contact-wrap {
+      margin-top: 72px;
+    }
+
+    .footer-contact {
+      display: inline-block;
+      max-width: 100%;
+      font-size: clamp(2.15rem, 6.2vw, 5.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.96;
+      color: var(--field-3-ink);
+      text-decoration: none;
+      transition: opacity var(--t-hover) ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .footer-contact:hover { opacity: 0.85; }
+    }
+
+    .footer-meta {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      font-size: var(--step-small);
+    }
+    .footer-meta div:nth-child(2) { text-align: center; }
+    .footer-meta div:nth-child(3) { text-align: right; }
+
+    /* ============================================================
+       PRO LICENSE MODAL
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.78);
+      display: grid;
+      place-items: center;
+      z-index: 60;
+      padding: 20px;
+    }
+
+    .modal {
+      background: var(--bg);
+      color: var(--ink);
+      max-width: 480px;
+      width: 100%;
+      padding: 32px;
+    }
+
+    .modal h3 {
+      margin: 0 0 10px;
+      font-size: var(--step-sub);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .modal p {
+      margin: 0 0 18px;
+      font-size: var(--step-body);
+      color: var(--ink);
+    }
+
+    .modal code {
+      font-family: monospace;
+      font-size: 14px;
+      padding: 2px 6px;
+      background: var(--surface);
+      color: var(--field-4);
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #666666;
+      background: #111111;
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: var(--step-body);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 12px;
+    }
+
+    .modal-msg {
+      font-size: var(--step-small);
+      min-height: 22px;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       MOTION LAYER (PREFERS-REDUCED-MOTION SAFE)
+       ============================================================ */
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-chapter [data-line] {
+        transform: translateY(104%);
+        animation: pz-line-up 760ms var(--ease-expo) 80ms forwards;
+      }
+      .hero-chapter [data-load] {
+        opacity: 0;
+        transform: translateY(14px);
+        animation: pz-load-rise 520ms var(--ease-out) forwards;
+        animation-delay: var(--d, 220ms);
+      }
+      .hero-chapter [data-folder-rise] {
+        opacity: 0;
+        transform: translateY(28px);
+        animation: pz-load-rise 620ms var(--ease-expo) forwards;
+        animation-delay: var(--fd, 120ms);
+      }
+
+      /* Scroll reveals (armed only after JS attaches .motion-ready) */
+      .motion-ready [data-reveal="tile"] {
+        opacity: 0;
+        transform: scale(0.95) translateY(18px);
+        transition: opacity 580ms var(--ease-out), transform 680ms var(--ease-expo);
+        transition-delay: var(--rd, 0ms);
+      }
+      .motion-ready [data-reveal="tile"].is-in {
+        opacity: 1;
+        transform: none;
+      }
+
+      .motion-ready [data-reveal="card"] {
+        opacity: 0;
+        transform: translateY(26px);
+        transition: opacity 600ms var(--ease-out), transform 740ms var(--ease-expo);
+        transition-delay: var(--rd, 0ms);
+      }
+      .motion-ready [data-reveal="card"].is-in {
+        opacity: 1;
+        transform: none;
+      }
+
+      .motion-ready [data-reveal="shutter"] {
+        opacity: 0;
+        transform: translateY(24px);
+        clip-path: inset(0 0 24% 0);
+        transition: opacity 620ms var(--ease-out), transform 760ms var(--ease-expo), clip-path 820ms var(--ease-in-out);
+      }
+      .motion-ready [data-reveal="shutter"].is-in {
+        opacity: 1;
+        transform: none;
+        clip-path: inset(0 0 0% 0);
+      }
+
+      .motion-ready [data-reveal="bar"] {
+        transform: translateY(28px);
+        transition: transform 740ms var(--ease-expo);
+        transition-delay: var(--rd, 0ms);
+      }
+      .motion-ready [data-reveal="bar"].is-in {
+        transform: none;
+      }
+
+      .motion-ready [data-reveal="band"] {
+        transform: translateY(20px);
+        transition: transform 640ms var(--ease-out);
+      }
+      .motion-ready [data-reveal="band"].is-in {
+        transform: none;
+      }
+
+      @supports (animation-timeline: view()) {
+        .scroll-drift {
+          animation: pz-drift linear both;
+          animation-timeline: view();
+          animation-range: entry 0% exit 100%;
+        }
+      }
+    }
+
+    @keyframes pz-line-up { to { transform: none; } }
+    @keyframes pz-load-rise { to { opacity: 1; transform: none; } }
+    @keyframes pz-drift {
+      from { transform: translateY(-3%); }
+      to { transform: translateY(3%); }
+    }
+
+    /* ============================================================
+       RESPONSIVE COMPOSITIONS (TABLET & PHONE)
+       ============================================================ */
+    @media (max-width: 1180px) {
+      .steps-chapter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stage-field {
+        min-height: 460px;
+      }
+      .folder-front-body {
+        grid-template-columns: 1fr;
+      }
+      .proof-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .footer-guides-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .site-header {
+        grid-template-columns: auto 1fr;
+      }
+      .header-nav { display: none; }
+      .wordmark { text-align: left; }
+
+      .showcase-chapter {
+        grid-template-columns: 1fr;
+      }
+      .showcase-half {
+        min-height: auto;
+        padding: 40px var(--margin);
+      }
+      .showcase-half--out .split-head {
+        text-align: left;
+        order: -1;
+      }
+
+      .workbench-top {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .workbench-top h2,
+      .workbench-top p { grid-column: auto; }
+
+      .index__list { max-width: 100%; }
+
+      .pricing-board {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .pricing-intro,
+      .plan-tile--1,
+      .plan-tile--2,
+      .plan-tile--3 {
+        grid-column: auto;
+        grid-row: auto;
+        min-height: auto;
+        align-self: stretch;
+      }
+
+      .faq-band {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 36px var(--margin);
+      }
+      .faq-band h3,
+      .faq-band p { grid-column: auto; }
+
+      [data-ui] .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-right .plan-status { display: none; }
+
+      .hero-stage {
+        padding: 28px var(--margin) 0;
+      }
+      .hero-title {
+        font-size: clamp(2.65rem, 13.5vw, 4rem);
+      }
+      .hero-lead {
+        font-size: 1.125rem;
+        margin-top: 16px;
+      }
+
+      .folder-stack {
+        width: 100%;
+        margin-top: 22px;
+      }
+      .folder-tab-row {
+        padding-left: var(--tab-m, 0%);
+      }
+      .folder-tab {
+        height: 34px;
+        min-width: 112px;
+        padding: 0 18px;
+        font-size: var(--step-small);
+      }
+      .folder-strip {
+        padding: 10px 18px 16px;
+        min-height: 44px;
+      }
+      .folder-strip-copy { display: none; }
+
+      .folder-front-body {
+        padding: 22px 20px 28px;
+      }
+      .folder-front-actions .btn {
+        width: 100%;
+      }
+      .folder-proof-box {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 16px 18px;
+      }
+
+      .proof-chapter { padding: 52px var(--margin); }
+      .proof-tile {
+        aspect-ratio: auto;
+        min-height: 124px;
+        padding: 20px;
+      }
+      .proof-tile--lead { padding: 24px; }
+
+      .steps-chapter {
+        grid-template-columns: 1fr;
+      }
+      .stage-field {
+        min-height: auto;
+        padding: 36px var(--margin);
+      }
+      .stage-clause { order: -1; }
+      .stage-heading { order: -2; }
+      [data-ui].stage-card {
+        max-width: 100%;
+        margin: 0;
+      }
+
+      .workbench-chapter { padding: 52px var(--margin); }
+      [data-ui].vault-panel { padding: 18px; }
+      [data-ui] .dropzone { padding: 22px 16px; }
+      [data-ui] .kpi-grid { grid-template-columns: 1fr; }
+      [data-ui] .coa-grid { grid-template-columns: 1fr; }
+
+      .pricing-chapter { padding: 52px var(--margin); }
+      .plan-body { padding: 22px 20px 18px; }
+      .plan-strip-btn { padding: 0 20px; }
+
+      .faq-head-band {
+        min-height: 22svh;
+        padding: 36px var(--margin) 24px;
+      }
+      .faq-head-band h2 {
+        font-size: clamp(2.25rem, 11vw, 3.25rem);
+      }
+
+      .site-footer { padding: 40px var(--margin) 32px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-notes,
+      .footer-top-link { grid-column: auto; justify-self: start; }
+      .footer-guides-grid { grid-template-columns: 1fr; gap: 10px; }
+      .footer-contact {
+        font-size: clamp(1.9rem, 9.2vw, 3rem);
+      }
+      .mail-break { display: block; }
+      .footer-meta { grid-template-columns: 1fr; }
+      .footer-meta div:nth-child(2),
+      .footer-meta div:nth-child(3) { text-align: left; }
+    }
+
+    @media print {
+      .site-header, .hero-stage, .proof-chapter, .steps-chapter, .showcase-chapter,
+      .channel-index, .vault-panel, .export-dock, .pricing-chapter, .faq-chapter,
+      .site-footer, .tabs, .modal-backdrop {
+        display: none !important;
+      }
+      body, .workbench-chapter {
+        background: #ffffff;
+        color: #111111;
+        padding: 0;
+      }
+      [data-ui] .tab-body { max-height: none; overflow: visible; }
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- HERO CHAPTER: CHARCOAL GROUND + TABBED FOLDER STACK -->
+  <section class="hero-chapter" aria-label="PayoutZero overview">
+    <header class="site-header">
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#proof">Channels</a>
+        <a href="#showcase">Live Split</a>
+        <a href="#workbench">Workbench</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="wordmark" href="#top">PayoutZero</a>
+      <div class="header-right">
+        <span class="plan-status" id="planBadge">Free tier</span>
+        <button type="button" class="btn btn-accent header-cta" id="openLicenseBtn">Activate Pro ($19)</button>
+      </div>
+    </header>
+
+    <div class="hero-stage">
+      <h1 class="hero-title lines">
+        <span class="line"><span data-line style="--i:0">PAYOUTZERO</span></span>
+      </h1>
+      <p class="hero-lead" data-load style="--d:220ms">Turn Etsy, Shopify, Amazon, and Stripe CSVs into cent-balanced QuickBooks and Xero journals offline.</p>
+
+      <div class="folder-stack" role="region" aria-label="Marketplace payout folders">
+        <div class="folder-band folder-red" data-folder-rise style="--fd:120ms" data-folder="etsy">
+          <div class="folder-tab-row" style="--tab-x:0%;--tab-m:0%">
+            <button type="button" class="folder-tab" data-folder-btn="etsy" aria-pressed="false">Etsy</button>
+          </div>
+          <div class="folder-strip">
+            <p class="folder-strip-copy">Separates 6.5% selling fees, shipping labels, and 12% Offsite Ads.</p>
+            <span class="folder-strip-meta">$1,094.50 gross to $809.21 net</span>
+          </div>
+        </div>
+
+        <div class="folder-band folder-teal" data-folder-rise style="--fd:190ms" data-folder="shopify">
+          <div class="folder-tab-row" style="--tab-x:22%;--tab-m:24%">
+            <button type="button" class="folder-tab" data-folder-btn="shopify" aria-pressed="false">Shopify</button>
+          </div>
+          <div class="folder-strip">
+            <p class="folder-strip-copy">Matches card charges, refunds, and payout clearing to zero drift.</p>
+            <span class="folder-strip-meta">PO-88201 and PO-87910 balanced</span>
+          </div>
+        </div>
+
+        <div class="folder-band folder-yellow theme-yellow" data-folder-rise style="--fd:260ms" data-folder="amazon">
+          <div class="folder-tab-row" style="--tab-x:46%;--tab-m:46%">
+            <button type="button" class="folder-tab" data-folder-btn="amazon" aria-pressed="false">Amazon</button>
+          </div>
+          <div class="folder-strip">
+            <p class="folder-strip-copy">Skips the 7-line preamble and nets Marketplace Facilitator tax.</p>
+            <span class="folder-strip-meta">Header row 8 auto-detected</span>
+          </div>
+        </div>
+
+        <div class="folder-band folder-cobalt" data-folder-rise style="--fd:330ms" data-folder="stripe">
+          <div class="folder-tab-row" style="--tab-x:70%;--tab-m:62%">
+            <button type="button" class="folder-tab" data-folder-btn="stripe" aria-pressed="false">Stripe</button>
+          </div>
+          <div class="folder-strip">
+            <p class="folder-strip-copy">Splits gross card volume, 2.9% processing fees, and bank payouts.</p>
+            <span class="folder-strip-meta">Normalizes lowercase currencies</span>
+          </div>
+        </div>
+
+        <div class="folder-band folder-front" data-folder-rise style="--fd:400ms">
+          <div class="folder-tab-row" style="--tab-x:0%;--tab-m:0%">
+            <button type="button" class="folder-tab" id="frontFolderTab">Offline Ledger</button>
+          </div>
+          <div class="folder-front-body">
+            <div>
+              <div class="folder-front-actions" data-load style="--d:460ms">
+                <button type="button" class="btn btn-accent" id="heroSampleBtn">Load 4-Store Q4 Sample</button>
+                <button type="button" class="btn" id="heroPickBtn">Choose CSV Files</button>
+              </div>
+              <p class="folder-front-detail" id="heroFolderDetail">Drop up to 12 months of raw marketplace statements. PayoutZero reconciles every fee, refund, ad charge, and withheld tax in integer cents inside browser RAM.</p>
+            </div>
+            <div class="folder-proof-box" aria-label="Offline engine guarantees">
+              <div>
+                <span class="proof-stat-val">0 bytes</span>
+                <span class="proof-stat-key">Uploaded to servers</span>
+              </div>
+              <div>
+                <span class="proof-stat-val">$0.00</span>
+                <span class="proof-stat-key">Debit-credit drift</span>
+              </div>
+              <div>
+                <span class="proof-stat-val">$19 once</span>
+                <span class="proof-stat-key">No $348/yr SaaS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- CHAPTER 1: PROOF (LARGE MARKS ON TILES, LIGHT PAPER) -->
+    <section class="proof-chapter theme-light" id="proof" aria-label="Supported channels and ledgers">
+      <div class="proof-board">
+        <div class="proof-tile proof-tile--lead" data-reveal="tile" style="--rd:0ms">
+          <h2>FOUR CHANNELS. ZERO CLOUD.</h2>
+          <p>Built for sellers and bookkeepers who reconcile directly from official CSV statements without granting OAuth access to third-party servers.</p>
+        </div>
+
+        <div class="proof-tile" data-reveal="tile" style="--rd:55ms">
+          <h3 class="proof-mark">ETSY</h3>
+          <p class="proof-desc">Monthly statement CSV with Offsite Ads and labels.</p>
+        </div>
+
+        <div class="proof-tile" data-reveal="tile" style="--rd:110ms">
+          <h3 class="proof-mark">SHOPIFY</h3>
+          <p class="proof-desc">Payout transactions CSV with Visa, Mastercard, Amex fees.</p>
+        </div>
+
+        <div class="proof-tile" data-reveal="tile" style="--rd:165ms">
+          <h3 class="proof-mark">AMAZON</h3>
+          <p class="proof-desc">Date Range CSV skipping the 7-line preamble automatically.</p>
+        </div>
+
+        <div class="proof-tile" data-reveal="tile" style="--rd:220ms">
+          <h3 class="proof-mark">STRIPE</h3>
+          <p class="proof-desc">Balance activity CSV splitting gross charges from fees.</p>
+        </div>
+
+        <div class="proof-tile" data-reveal="tile" style="--rd:275ms">
+          <h3 class="proof-mark">QUICKBOOKS</h3>
+          <p class="proof-desc">Official 7-column QBO journal CSV import format.</p>
+        </div>
+
+        <div class="proof-tile" data-reveal="tile" style="--rd:330ms">
+          <h3 class="proof-mark">XERO</h3>
+          <p class="proof-desc">Signed 8-column manual journal CSV summing to 0.00.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: HOW IT WORKS (ONE CARD, FOUR FIELDS) -->
+    <section class="steps-chapter" id="how-it-works" aria-label="Four-stage reconciliation process">
+      <div class="stage-field stage-field--1">
+        <h2 class="stage-heading">ONE PAYOUT FOUR STEPS</h2>
+        <div class="stage-card" data-ui data-reveal="card" style="--rd:0ms">
+          <div class="ui-card-head">
+            <span class="ui-card-title">etsy_statement_2026_q4.csv</span>
+            <span class="ui-card-tag">Raw CSV</span>
+          </div>
+          <ul class="ui-kv-list">
+            <li><span>Detected schema</span><span>Etsy Monthly</span></li>
+            <li><span>Rows scanned</span><span>19 rows</span></li>
+            <li><span>Unreconciled gross</span><span>$1,094.50</span></li>
+            <li><span>Network calls</span><span>0 bytes</span></li>
+          </ul>
+          <div class="ui-kv-foot">
+            <span>Clearing check</span>
+            <span>Pending</span>
+          </div>
+        </div>
+        <p class="stage-clause">First drop any payout CSV.</p>
+      </div>
+
+      <div class="stage-field stage-field--2 theme-yellow">
+        <p class="stage-top-note">Integer-cent buckets</p>
+        <div class="stage-card" data-ui data-reveal="card" style="--rd:80ms">
+          <div class="ui-card-head">
+            <span class="ui-card-title">ETSY · 2026-11 + 10</span>
+            <span class="ui-card-tag">Split</span>
+          </div>
+          <ul class="ui-kv-list">
+            <li><span>Gross sales</span><span>$1,094.50</span></li>
+            <li><span>Selling fees</span><span>-$112.44</span></li>
+            <li><span>Shipping labels</span><span>-$44.80</span></li>
+            <li><span>Etsy and Offsite Ads</span><span>-$90.64</span></li>
+          </ul>
+          <div class="ui-kv-foot">
+            <span>Refunds netted</span>
+            <span>-$42.07</span>
+          </div>
+        </div>
+        <p class="stage-clause">Next every fee splits cleanly.</p>
+      </div>
+
+      <div class="stage-field stage-field--3">
+        <p class="stage-top-note">Double-entry verification</p>
+        <div class="stage-card" data-ui data-reveal="card" style="--rd:160ms">
+          <div class="ui-card-head">
+            <span class="ui-card-title">PZ-ETSY-2026-11</span>
+            <span class="ui-card-tag ui-card-tag--ok">Balanced</span>
+          </div>
+          <ul class="ui-kv-list">
+            <li><span>Total debits</span><span>$1,094.50</span></li>
+            <li><span>Total credits</span><span>$1,094.50</span></li>
+            <li><span>Bank deposits</span><span>$809.21</span></li>
+            <li><span>Tax shield (25%)</span><span>$71.32</span></li>
+          </ul>
+          <div class="ui-kv-foot">
+            <span>Ledger drift</span>
+            <span>$0.00</span>
+          </div>
+        </div>
+        <p class="stage-clause">Then debits match credits.</p>
+      </div>
+
+      <div class="stage-field stage-field--4">
+        <p class="stage-top-note">Accounting exports</p>
+        <div class="stage-card" data-ui data-reveal="card" style="--rd:240ms">
+          <div class="ui-card-head">
+            <span class="ui-card-title">2026 Tax Pack</span>
+            <span class="ui-card-tag ui-card-tag--ok">Ready</span>
+          </div>
+          <ul class="ui-kv-list">
+            <li><span>QuickBooks CSV</span><span>7 columns</span></li>
+            <li><span>Xero Journal CSV</span><span>Signed 0.00</span></li>
+            <li><span>Excel Workbook</span><span>3-tab .xlsx</span></li>
+            <li><span>CPA Audit Sheet</span><span>Print PDF</span></li>
+          </ul>
+          <div class="ui-kv-foot">
+            <span>Export speed</span>
+            <span>Under 10 ms</span>
+          </div>
+        </div>
+        <p class="stage-clause">Finally export balanced books.</p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: SHOWCASE (INPUT HALF, OUTPUT HALF, LIVE INTERACTIVE SPLIT) -->
+    <section class="showcase-chapter" id="showcase" aria-label="Live CSV to journal split">
+      <div class="showcase-half showcase-half--in">
+        <div>
+          <div class="channel-pills" role="group" aria-label="Choose sample marketplace CSV">
+            <button type="button" class="channel-btn is-active" data-live-channel="etsy">Etsy CSV</button>
+            <button type="button" class="channel-btn" data-live-channel="shopify">Shopify CSV</button>
+            <button type="button" class="channel-btn" data-live-channel="amazon">Amazon CSV</button>
+            <button type="button" class="channel-btn" data-live-channel="stripe">Stripe CSV</button>
+          </div>
+          <div class="csv-code-wrap" style="margin-top:18px;">
+            <label class="csv-code-label" for="liveCsvEditor">Edit any raw row below to test live integer-cent parsing</label>
+            <textarea id="liveCsvEditor" class="csv-code-input" spellcheck="false" rows="11"></textarea>
+            <p class="csv-code-note" id="liveParseHint">Parsed locally in RAM. Change a sale, refund, or fee figure to watch the right journal re-balance instantly.</p>
+          </div>
+        </div>
+        <h2 class="split-head">RAW CSV IN</h2>
+      </div>
+
+      <div class="showcase-half showcase-half--out theme-light">
+        <div class="live-ledger-sheet" id="liveShowcaseOutput" data-ui data-reveal="shutter">
+          <div class="live-sheet-top">
+            <span class="live-sheet-meta" id="liveJournalTitle">ETSY · 2026-11 · Header row 1</span>
+            <span class="live-sheet-status" id="liveJournalStatus">$0.00 DIFF</span>
+          </div>
+          <div class="live-sheet-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Account (QBO / Xero)</th>
+                  <th class="num">Debits</th>
+                  <th class="num">Credits</th>
+                </tr>
+              </thead>
+              <tbody id="liveJournalBody"></tbody>
+            </table>
+          </div>
+          <div class="live-sheet-foot">
+            <span id="liveJournalSummary" class="num-tab">Debits $0.00 · Credits $0.00</span>
+            <button type="button" class="btn btn-dark" id="sendLiveToWorkbenchBtn">Send to Workbench</button>
+          </div>
+        </div>
+        <h3 class="split-head">BALANCED OUT</h3>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: FULL OFFLINE WORKBENCH + SIGNATURE INDEX WITH PREVIEW (AMAZON YELLOW) -->
+    <section class="workbench-chapter theme-yellow" id="workbench" aria-label="Offline PayoutZero workbench">
+      <div class="workbench-top">
+        <h2>OFFLINE WORKBENCH</h2>
+        <p>Drop up to 12 months of Etsy, Shopify, Amazon, and Stripe statements together. Everything reconciles inside your browser with CSP connect-src none.</p>
+      </div>
+
+      <!-- Signature Motion: Index with preview anchored to the hovered/focused row -->
+      <div class="channel-index" aria-label="Quick-load channel schema index">
+        <ul class="index__list">
+          <li class="index__item" data-reveal="band">
+            <button type="button" class="index__row" data-index-channel="etsy">
+              <span class="index__name"><span class="index__swatch index__swatch--etsy" aria-hidden="true"></span>Etsy Monthly Statement</span>
+              <span class="index__meta">9 columns · Load sample</span>
+              <span class="index__mobile-note">Separates 6.5% transaction fees, USPS/UPS labels, Etsy Ads, and 12% Offsite Ads into Xero 400 and 404.</span>
+            </button>
+          </li>
+          <li class="index__item" data-reveal="band">
+            <button type="button" class="index__row" data-index-channel="shopify">
+              <span class="index__name"><span class="index__swatch index__swatch--shopify" aria-hidden="true"></span>Shopify Payout Transactions</span>
+              <span class="index__meta">17 columns · Load sample</span>
+              <span class="index__mobile-note">Splits gross card charges, processing fees, refunds, and adjustments to clear PO-88201 to $0.00.</span>
+            </button>
+          </li>
+          <li class="index__item" data-reveal="band">
+            <button type="button" class="index__row" data-index-channel="amazon">
+              <span class="index__name"><span class="index__swatch index__swatch--amazon" aria-hidden="true"></span>Amazon Date Range CSV</span>
+              <span class="index__meta">27 columns · Skips 7 lines</span>
+              <span class="index__mobile-note">Scans past Seller Central's 7-line preamble, separates FBA fees, Sponsored Ads, and facilitator tax.</span>
+            </button>
+          </li>
+          <li class="index__item" data-reveal="band">
+            <button type="button" class="index__row" data-index-channel="stripe">
+              <span class="index__name"><span class="index__swatch index__swatch--stripe" aria-hidden="true"></span>Stripe Balance Activity</span>
+              <span class="index__meta">10 columns · Load sample</span>
+              <span class="index__mobile-note">Normalizes lowercase currencies, separates 2.9% processing fees, and matches bank payout transfers.</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="index__frame is-open" id="indexPreviewFrame" data-ui aria-hidden="true">
+          <div class="preview-bar" id="previewBar"></div>
+          <div class="preview-inner">
+            <div>
+              <div class="preview-title" id="previewTitle">Etsy Monthly Statement</div>
+              <p class="preview-cols" id="previewCols">Date, Type, Title, Info, Currency, Amount, Fees &amp; Taxes, Net</p>
+            </div>
+            <div class="preview-map" id="previewMap">
+              <div>Sales · Xero 200</div>
+              <div>Fees · Xero 404</div>
+              <div>Labels · Xero 405</div>
+              <div>Offsite Ads · Xero 400</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vault Dropzone Fragment -->
+      <div class="vault-panel" data-ui>
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Drop CSV statements or press Enter to choose files">
+          <p class="drop-title">Drop marketplace CSV statements here or browse locally</p>
+          <p class="drop-sub">Auto-detects Etsy, Shopify, Amazon, and Stripe headers. Disconnect Wi-Fi at any time to confirm zero bytes leave your browser.</p>
+          <div class="drop-actions">
+            <button type="button" class="btn" id="pickFilesBtn">Choose CSV Files</button>
+            <button type="button" class="btn btn-accent" id="loadSampleBtn">Load 4-Store Q4 Sample</button>
+          </div>
+          <input type="file" id="fileInput" accept=".csv,.tsv,.txt" multiple class="hidden" />
+        </div>
+
+        <div class="files-bar hidden" id="filesBar">
+          <div class="file-chips" id="fileChips"></div>
+          <button type="button" class="btn btn-surface" id="clearBtn">Clear Files</button>
+        </div>
+      </div>
+
+      <!-- Live Reconciled Results Workspace -->
+      <div class="results-section hidden" id="resultsSection">
+        <div class="summary-sheet" data-ui>
+          <div class="reconcile-banner" id="reconcileBanner">
+            <div>
+              <strong id="reconcileTitle">100% MATHEMATICALLY RECONCILED ($0.00 DIFF)</strong>
+              <span class="reconcile-sub" id="reconcileSub"></span>
+            </div>
+            <div class="tax-slider-wrap">
+              <label for="taxRateSlider">Marginal Tax Rate: <span class="num-tab" id="taxRateVal">25%</span></label>
+              <input type="range" id="taxRateSlider" min="10" max="45" step="1" value="25" />
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">1099-K Gross Reported</div>
+              <div class="kpi-val num-tab" id="kpiGross">$0.00</div>
+              <div class="kpi-note">Total sales, shipping, and tax before fees</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Deductible Fees and Refunds</div>
+              <div class="kpi-val num-tab" id="kpiDeduct">$0.00</div>
+              <div class="kpi-note">Selling, FBA, labels, ads, refunds, withheld tax</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">True Taxable Net Income</div>
+              <div class="kpi-val num-tab" id="kpiNet">$0.00</div>
+              <div class="kpi-note" id="kpiBankMatch">Matched to bank payouts: $0.00</div>
+            </div>
+            <div class="kpi highlight">
+              <div class="kpi-label">Tax Overpayment Shielded</div>
+              <div class="kpi-val num-tab" id="kpiShield">$0.00</div>
+              <div class="kpi-note">Saved versus reporting raw 1099-K gross</div>
+            </div>
+          </div>
+
+          <div class="export-dock">
+            <div class="export-title">Instant Offline Exports (Generated locally in RAM)</div>
+            <div class="export-buttons">
+              <button type="button" class="btn btn-dark export-btn" id="exportQboBtn">QuickBooks Online CSV <span class="tag-inline" id="qboTag">1 Period Free</span></button>
+              <button type="button" class="btn btn-dark export-btn" id="exportXeroBtn">Xero Manual Journal CSV <span class="tag-inline" id="xeroTag">1 Period Free</span></button>
+              <button type="button" class="btn btn-accent export-btn" id="exportXlsxBtn">3-Tab Tax P&amp;L Excel (.xlsx) <span class="tag-inline" id="xlsxTag">Pro</span></button>
+              <button type="button" class="btn btn-surface export-btn" id="printPdfBtn">CPA Audit Sheet (PDF) <span class="tag-inline" id="pdfTag">Pro</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ledger-sheet" data-ui>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="journals">Double-Entry Journals</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="monthly">Monthly Audit and Bank Match</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="coa">Chart of Accounts Mapping</button>
+          </div>
+
+          <div class="tab-body" id="tab-journals">
+            <table>
+              <thead>
+                <tr>
+                  <th>Journal</th>
+                  <th>Date</th>
+                  <th>Account (QBO / Xero)</th>
+                  <th>Description</th>
+                  <th class="num">Debits</th>
+                  <th class="num">Credits</th>
+                </tr>
+              </thead>
+              <tbody id="journalsTbody"></tbody>
+            </table>
+          </div>
+
+          <div class="tab-body hidden" id="tab-monthly">
+            <table>
+              <thead>
+                <tr>
+                  <th>Period</th>
+                  <th>Channel</th>
+                  <th class="num">Gross Sales</th>
+                  <th class="num">Refunds</th>
+                  <th class="num">Platform Fees</th>
+                  <th class="num">FBA / Labels</th>
+                  <th class="num">Ads</th>
+                  <th class="num">Net Clearing</th>
+                  <th class="num">Bank Payout</th>
+                  <th>Audit</th>
+                </tr>
+              </thead>
+              <tbody id="monthlyTbody"></tbody>
+            </table>
+          </div>
+
+          <div class="tab-body hidden" id="tab-coa">
+            <p style="margin:0 0 14px;font-size:14px;color:#4a4a4a;">Customize your QuickBooks Online Account Names and Xero Account Codes. Saved locally in browser storage.</p>
+            <div class="coa-grid" id="coaGrid"></div>
+            <div class="coa-actions">
+              <button type="button" class="btn btn-dark export-btn" id="saveCoaBtn">Apply and Re-Balance Journals</button>
+              <button type="button" class="btn btn-surface export-btn" id="resetCoaBtn">Reset Defaults</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: PRICING (PLANS THAT STEP UP, CHARCOAL) -->
+    <section class="pricing-chapter" id="pricing" aria-label="One-time pricing plans">
+      <div class="pricing-board">
+        <div class="pricing-intro">
+          <h2>PAY ONCE. OWN 2026.</h2>
+          <p>Cloud connectors like A2X and Link My Books charge $348 to $1,188 every year and hold live OAuth tokens to your stores. Buy the offline engine once.</p>
+        </div>
+
+        <article class="plan-tile plan-tile--1" data-reveal="bar" style="--rd:0ms">
+          <div class="plan-body">
+            <h3 class="plan-name">Free Check</h3>
+            <p class="plan-price">$0</p>
+            <p class="plan-cadence">No card, no account</p>
+            <ul class="plan-list">
+              <li>One period QBO and Xero CSV export</li>
+              <li>Live 1099-K Tax Shield calculator</li>
+              <li>All four platform CSV parsers</li>
+              <li>Browser-local CSP offline lock</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-strip-btn" id="ctaFreeBtn">
+            <span>Try 4-Store Q4 Sample</span>
+            <span aria-hidden="true">+</span>
+          </button>
+        </article>
+
+        <article class="plan-tile plan-tile--2" data-reveal="bar" style="--rd:90ms">
+          <div class="plan-body">
+            <h3 class="plan-name">Pro Tax Pass</h3>
+            <p class="plan-price">$19</p>
+            <p class="plan-cadence">Paid once for 2026, regular $29</p>
+            <ul class="plan-list">
+              <li>Unlimited 12-month batch CSV merge</li>
+              <li>Etsy, Shopify, Amazon, and Stripe together</li>
+              <li>Unlimited QuickBooks and Xero exports</li>
+              <li>Native 3-tab Excel (.xlsx) Tax P&amp;L workbook</li>
+              <li>Web App plus Chrome Extension</li>
+              <li>Zero recurring billing ever</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-strip-btn" id="ctaProBtn">
+            <span>Activate Pro Pass ($19 once)</span>
+            <span aria-hidden="true">+</span>
+          </button>
+        </article>
+
+        <article class="plan-tile plan-tile--3" data-reveal="bar" style="--rd:180ms">
+          <div class="plan-body">
+            <h3 class="plan-name">Bookkeeper</h3>
+            <p class="plan-price">$59</p>
+            <p class="plan-cadence">Paid once for unlimited clients</p>
+            <ul class="plan-list">
+              <li>Everything in Pro across unlimited stores</li>
+              <li>Custom Chart of Accounts per client</li>
+              <li>Printable CPA Reconciliation Audit Sheets</li>
+              <li>Commercial bookkeeper and agency license</li>
+              <li>Replaces $348 to $1,188/yr cloud tools</li>
+              <li>Offline zero-upload proof for every audit</li>
+              <li>Priority 2026 platform schema updates</li>
+              <li>Full Chrome Extension distribution rights</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-strip-btn" id="ctaAgencyBtn">
+            <span>Activate Bookkeeper ($59 once)</span>
+            <span aria-hidden="true">+</span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: FAQ (A BAND PER QUESTION, RED HEAD + ALTERNATING BANDS) -->
+    <section class="faq-chapter" id="faq" aria-label="Frequently asked questions">
+      <div class="faq-head-band">
+        <h2>STRAIGHT ANSWERS</h2>
+      </div>
+
+      <article class="faq-band faq-band--dark" data-reveal="band">
+        <h3>How do I verify zero bytes leave?</h3>
+        <p>Every PayoutZero page enforces Content-Security-Policy connect-src none. The browser blocks outbound network requests at the engine level. You can turn off Wi-Fi before dropping your CSV statements and every journal still generates in under 10 milliseconds.</p>
+      </article>
+
+      <article class="faq-band faq-band--light theme-light" data-reveal="band">
+        <h3>Does it skip Amazon's 7-line header?</h3>
+        <p>Yes. Amazon Seller Central Date Range Transaction exports insert seven lines of text definitions before the real column header on row 8. PayoutZero scans the first 25 lines, detects the schema automatically, and parses all 27 columns in integer cents.</p>
+      </article>
+
+      <article class="faq-band faq-band--dark" data-reveal="band">
+        <h3>Why do deposits differ from 1099-K?</h3>
+        <p>Form 1099-K reports unadjusted gross volume before Etsy fees, Shopify card processing, Amazon FBA fulfillment, Offsite Ads, refunds, and facilitator sales tax. Reporting raw 1099-K gross overpays income and self-employment tax, while booking net deposits breaks IRS matching.</p>
+      </article>
+
+      <article class="faq-band faq-band--light theme-light" data-reveal="band">
+        <h3>Do QBO and Xero import these CSVs?</h3>
+        <p>Yes. QuickBooks Online exports use the exact 7-column journal format where debits equal credits down to $0.00. Xero exports use the exact 8-column signed manual journal format where the signed Amount column sums to exactly 0.00.</p>
+      </article>
+
+      <article class="faq-band faq-band--dark" data-reveal="band">
+        <h3>How does the $19 license work?</h3>
+        <p>Polar.sh processes checkout as Merchant of Record and emails your offline key immediately. Enter your key once inside the web app or Chrome extension to enable unlimited multi-period exports, native 3-tab Excel workbooks, and printable CPA audit sheets.</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- CHAPTER 7: FOOTER (CONTACT AS THE HEADLINE, SHOPIFY TEAL) -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-top">
+      <div class="footer-notes">
+        <span class="footer-brand">PayoutZero</span>
+        <p>Deterministic integer-cent accounting engine. Zero telemetry, zero OAuth tokens, zero server uploads.</p>
+      </div>
+      <a class="footer-top-link link-plain" href="#top">Back to top</a>
+    </div>
+
+    <nav class="footer-guides" aria-label="2026 Tax Season Guides">
+      <p class="footer-guides-title">2026 Tax Season Guides</p>
+      <div class="footer-guides-grid">
+        <a href="guides/etsy-to-quickbooks-without-a2x.html">Etsy to QuickBooks</a>
+        <a href="guides/shopify-payouts-to-xero-csv.html">Shopify to Xero CSV</a>
+        <a href="guides/amazon-1099k-reconciliation-calculator.html">Amazon 1099-K Calculator</a>
+        <a href="guides/stripe-fees-to-quickbooks-journal.html">Stripe Fees to QuickBooks</a>
+        <a href="guides/uk-self-assessment-etsy-csv.html">UK Self Assessment Etsy</a>
+        <a href="guides/etsy-offsite-ads-fee-deduction-guide.html">Etsy Offsite Ads Guide</a>
+        <a href="guides/offline-a2x-alternative-2026.html">Offline A2X Alternative</a>
+        <a href="guides/amazon-fba-settlement-to-xero.html">Amazon FBA to Xero</a>
+      </div>
+    </nav>
+
+    <div class="footer-contact-wrap" data-reveal="band">
+      <a class="footer-contact" href="mailto:support@payoutzero.com?subject=PayoutZero%202026%20Question">support<span class="mail-break">@payoutzero.com</span></a>
+    </div>
+
+    <div class="footer-meta">
+      <div>Web App and Chrome Extension</div>
+      <div>Checkout by Polar.sh (Merchant of Record)</div>
+      <div>PayoutZero 2026</div>
+    </div>
+  </footer>
+
+  <!-- PRO LICENSE MODAL -->
+  <div class="modal-backdrop hidden" id="licenseModal" role="dialog" aria-modal="true" aria-labelledby="licenseModalTitle">
+    <div class="modal">
+      <h3 id="licenseModalTitle">Activate PayoutZero Pro</h3>
+      <p>Enter your Polar.sh license key to enable unlimited batch exports, native 3-tab Excel (.xlsx) Tax P&amp;L workbooks, and printable CPA audit sheets. Local verification demo key: <code>PZ-PRO-2026-DEMO</code></p>
+      <label class="sr-only" for="licenseInput">License Key</label>
+      <input type="text" id="licenseInput" placeholder="PZ-PRO-XXXX-XXXX" autocomplete="off" />
+      <div class="modal-msg" id="licenseMsg" role="status" aria-live="polite"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-surface" id="closeModalBtn">Close</button>
+        <a href="https://polar.sh" target="_blank" rel="noopener noreferrer" class="btn">Buy Key ($19 Once)</a>
+        <button type="button" class="btn btn-accent" id="activateKeyBtn">Activate Key</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="core/xlsx_writer.js"></script>
+  <script src="core/engine.js"></script>
+  <script src="core/sample_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
