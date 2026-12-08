@@ -24,7 +24,7 @@
     <h2>1. Zero Data Collection and Zero Cloud Uploads</h2>
     <p>PayoutZero (Web App and Chrome Extension) processes Etsy, Shopify, Amazon Seller Central, and Stripe CSV statements strictly inside your browser's local memory. Every page enforces a Content-Security-Policy with <code>connect-src 'none'</code>, preventing outbound network transmission of your financial files.</p>
     <h2>2. Permissions Used (Chrome Extension)</h2>
-    <p>The PayoutZero Chrome Extension requests only the <code>storage</code> permission to save your optional custom QuickBooks/Xero Chart of Accounts mappings and Pro license status locally on your device. It requests zero host permissions, zero browsing-history access, and zero third-party analytics or tracking scripts.</p>
+    <p>The PayoutZero Chrome Extension requests zero Chrome extension permissions and zero host permissions. Optional custom QuickBooks/Xero Chart of Accounts mappings and offline license state are saved locally on your device using standard browser <code>localStorage</code>. It never accesses browsing history and runs zero third-party analytics or tracking scripts.</p>
     <h2>3. Payments and Licensing</h2>
     <p>Optional one-time Pro and Bookkeeper purchases are processed externally by Polar.sh acting as Merchant of Record. PayoutZero does not collect, process, or store credit card numbers or billing credentials.</p>
     <h2>4. Contact</h2>
