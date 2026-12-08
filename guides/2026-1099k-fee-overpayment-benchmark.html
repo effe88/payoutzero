@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none';" />
+  <title>2026 1099-K Fee Overpayment Benchmark (8 Profiles, Integer-Cent Proof) , PayoutZero</title>
+  <meta name="description" content="Reproducible 2026 computational benchmark across 8 Etsy, Shopify, Amazon FBA, and Stripe seller profiles ($633,000 combined gross). Download all 4 raw CSV proof files and verify $0.00 debit/credit diff offline." />
+  <link rel="canonical" href="https://effe88.github.io/payoutzero/guides/2026-1099k-fee-overpayment-benchmark.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="2026 1099-K Fee Overpayment Benchmark (8 Seller Profiles) — PayoutZero" />
+  <meta property="og:description" content="120 monthly journals and 13,850 CSV rows reconciled in integer cents using published 2026 fee rates. See the exact gross-to-net fee drag (3.60% to 37.59%) and download raw CSVs to verify offline." />
+  <meta property="og:url" content="https://effe88.github.io/payoutzero/guides/2026-1099k-fee-overpayment-benchmark.html" />
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/jost_2.woff2" crossorigin />
+  <link rel="stylesheet" href="../fonts.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "PayoutZero 2026 Multi-Channel 1099-K Fee Overpayment Benchmark Dataset",
+  "description": "Deterministic full-year 2026 integer-cent double-entry benchmark across 8 modeled seller profiles (Etsy, Shopify, Amazon FBA, Stripe, and multi-channel) totaling $633,000.00 gross volume, 120 monthly journals, and 13,850 CSV rows reconciled to $0.00 debit/credit difference.",
+  "url": "https://effe88.github.io/payoutzero/guides/2026-1099k-fee-overpayment-benchmark.html",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "creator": {
+    "@type": "Organization",
+    "name": "PayoutZero"
+  },
+  "temporalCoverage": "2026-01-01/2026-12-31",
+  "measurementTechnique": "Deterministic integer-cent double-entry CSV reconciliation via PayoutZero core/engine.js using published 2026 marketplace fee schedules.",
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "Etsy Scaling Shop 2026 Benchmark CSV ($65,000 Gross)",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://effe88.github.io/payoutzero/samples/etsy_2026_benchmark.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Shopify DTC Store 2026 Benchmark CSV ($48,000 Gross)",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://effe88.github.io/payoutzero/samples/shopify_2026_benchmark.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Amazon FBA Seller 2026 Benchmark CSV ($85,000 Gross, 7-Line Preamble)",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://effe88.github.io/payoutzero/samples/amazon_fba_2026_benchmark.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Stripe Digital / Consulting 2026 Benchmark CSV ($60,000 Gross)",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://effe88.github.io/payoutzero/samples/stripe_2026_benchmark.csv"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are these 8 profiles real customer tax returns or modeled fee-schedule benchmarks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are 100% deterministic, reproducible computational benchmarks generated from published 2026 Etsy, Shopify, Amazon FBA, and Stripe fee schedules and reconciled row-by-row in integer cents through core/engine.js. We publish the exact raw CSVs so any seller, bookkeeper, or CPA can verify every penny independently in Excel or browser DevTools."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did you exclude Amazon Marketplace Facilitator sales tax from the 1099-K Box 1a overpayment math?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under Marketplace Facilitator laws, Amazon collects and remits state sales tax directly ($6,341.17 in our $85,000 FBA benchmark) and excludes facilitator-withheld tax from Form 1099-K Box 1a. Excluding it from the overpayment calculation ensures our $10,142.62 estimated tax shield reflects only genuine deductible fees, FBA fulfillment, storage, PPC ads, and refunds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I verify that zero bytes leave my computer when testing these CSVs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Download any of the four raw benchmark CSVs on this page, open the PayoutZero offline converter with Chrome or Firefox DevTools open to the Network tab (or turn off Wi-Fi), and drop the files in. Every page enforces Content-Security-Policy connect-src none at the browser level."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much tax is overpaid at a 28% combined Federal and Self-Employment rate when filing raw 1099-K gross?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Across the 8 full-year 2026 profiles ($633,000.00 combined gross), omitting $138,362.08 in deductible fees, shipping labels, ads, and refunds costs an estimated $38,741.38 in unnecessary Federal income plus self-employment tax at a 28% combined marginal rate — ranging from $1,024.18 on an $18,000 Etsy craft shop to $11,247.24 on a $145,000 Etsy store."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #191919;
+      --surface: #242424;
+      --ink: #ffffff;
+      --muted: #b0b0b0;
+      --accent: #0c7866;
+      --accent-deep: #075246;
+      --accent-ink: #ffffff;
+      --chapter: #1e4bd7;
+      --chapter-ink: #ffffff;
+      --paper: #f5f5f5;
+      --paper-tile: #e5e5e3;
+      --paper-ink: #111111;
+      --yellow: #ffe927;
+      --yellow-ink: #111111;
+      --red: #d71e1e;
+      --font-sans: 'Jost', sans-serif;
+      --margin: clamp(20px, 3vw, 44px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; width: 100%; max-width: 100%; overflow-x: clip;
+      background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--yellow); color: var(--yellow-ink); }
+    :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+    code {
+      font-family: monospace; font-size: 0.88em;
+      background: #242424; color: #ffe927; padding: 2px 6px;
+    }
+    .paper-band code { background: #e5e5e3; color: #111111; }
+    .yellow-band code { background: #191919; color: #ffe927; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 0 20px; border: 0; border-radius: 0;
+      font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 500;
+      text-decoration: none; cursor: pointer;
+      background: var(--ink); color: var(--paper-ink);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .btn-accent { background: var(--accent); color: var(--accent-ink); }
+    .btn-dark { background: var(--bg); color: var(--ink); }
+    .btn-yellow { background: var(--yellow); color: var(--yellow-ink); font-weight: 700; }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { background: var(--yellow); color: var(--yellow-ink); }
+      .btn-accent:hover { background: var(--accent-deep); color: var(--accent-ink); }
+      .btn-dark:hover { background: #000000; color: var(--ink); }
+      .btn-yellow:hover { background: #ffffff; color: #111111; }
+    }
+
+    .site-header {
+      background: var(--bg); color: var(--ink);
+      padding: 20px var(--margin);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .wordmark {
+      font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none;
+    }
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .guide-hero {
+      background: var(--chapter); color: var(--chapter-ink);
+      padding: 56px var(--margin) 64px;
+    }
+    .guide-hero-inner { max-width: 1120px; }
+    .breadcrumb { font-size: 0.9375rem; margin-bottom: 20px; opacity: 0.92; }
+    .breadcrumb a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+    .guide-hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 4.4vw, 3.6rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.02;
+    }
+    .guide-hero .lead {
+      margin: 0 0 28px; max-width: 64ch;
+      font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem);
+    }
+    .hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .kpi-strip {
+      margin-top: 32px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+    }
+    @media (max-width: 860px) { .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .kpi-strip { grid-template-columns: 1fr; } }
+    .kpi-card {
+      background: rgba(17, 17, 17, 0.36); padding: 18px 20px;
+      border-left: 4px solid var(--yellow);
+    }
+    .kpi-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.88; }
+    .kpi-value {
+      font-size: clamp(1.65rem, 2.5vw, 2.2rem); font-weight: 700;
+      letter-spacing: -0.03em; line-height: 1.1; margin: 6px 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub { font-size: 0.875rem; opacity: 0.9; }
+
+    .paper-band {
+      background: var(--paper); color: var(--paper-ink);
+      padding: 64px var(--margin);
+    }
+    .dark-band {
+      background: var(--bg); color: var(--ink);
+      padding: 64px var(--margin);
+    }
+    .yellow-band {
+      background: var(--yellow); color: var(--yellow-ink);
+      padding: 64px var(--margin);
+    }
+    .band-inner { max-width: 1120px; }
+    .band-inner--wide { max-width: 1352px; }
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(1.75rem, 3vw, 2.75rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.04;
+      text-transform: uppercase;
+    }
+    .prose-max { max-width: 68ch; }
+
+    .table-wrap {
+      overflow-x: auto; max-width: 100%; margin-top: 24px;
+      background: #ffffff; color: #111111; padding: 18px;
+      border: 1px solid #d4d4d0;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; font-variant-numeric: tabular-nums; }
+    th {
+      text-align: left; font-size: 0.78rem; font-weight: 700; padding: 10px 8px;
+      border-bottom: 2px solid #191919; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.02em;
+    }
+    td { padding: 10px 8px; border-bottom: 1px solid #e2e2de; vertical-align: top; }
+    th.num, td.num { text-align: right; }
+    td.num { white-space: nowrap; }
+    tr.row-total td { background: var(--accent); color: #ffffff; font-weight: 700; border-bottom: 0; }
+    .profile-sub { display: block; font-size: 0.82rem; color: #4a4a4a; font-weight: 400; margin-top: 2px; }
+    .tax-hit { color: #9c1313; font-weight: 700; }
+    tr.row-total .tax-hit { color: #ffe927; }
+
+    .shield-note {
+      margin-top: 20px; padding: 20px 24px; background: var(--bg); color: var(--ink);
+      max-width: 74ch;
+    }
+
+    .sample-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 24px;
+    }
+    @media (max-width: 760px) { .sample-grid { grid-template-columns: 1fr; } }
+    .sample-card {
+      background: var(--surface); color: var(--ink); padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      border-top: 4px solid var(--accent);
+    }
+    .sample-card--etsy { border-top-color: #d71e1e; }
+    .sample-card--shopify { border-top-color: #0c7866; }
+    .sample-card--amazon { border-top-color: #ffe927; }
+    .sample-card--stripe { border-top-color: #1e4bd7; }
+    .sample-card h3 { margin: 0; font-size: 1.3rem; font-weight: 700; }
+    .sample-meta { font-size: 0.9rem; color: #d4d4d0; font-variant-numeric: tabular-nums; }
+    .sample-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .method-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 24px;
+    }
+    @media (max-width: 760px) { .method-grid { grid-template-columns: 1fr; } }
+    .method-card { background: var(--paper-tile); color: var(--paper-ink); padding: 22px; }
+    .method-card h3 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 700; }
+    .method-card p { margin: 0; font-size: 0.95rem; }
+
+    .steps-ol {
+      margin: 20px 0 0; padding-left: 24px;
+      display: flex; flex-direction: column; gap: 12px; max-width: 68ch;
+    }
+    .steps-ol li { padding-left: 6px; }
+    .steps-ol a { color: inherit; font-weight: 700; text-underline-offset: 0.2em; }
+
+    .faq-band {
+      padding: 44px var(--margin);
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px;
+    }
+    .faq-band--dark { background: var(--bg); color: var(--ink); }
+    .faq-band--light { background: var(--paper); color: var(--paper-ink); }
+    .faq-band h3 { grid-column: 1 / 6; margin: 0; font-size: 1.45rem; font-weight: 700; line-height: 1.15; }
+    .faq-band p { grid-column: 7 / 13; margin: 0; max-width: 58ch; }
+    @media (max-width: 820px) {
+      .faq-band { grid-template-columns: 1fr; gap: 12px; }
+      .faq-band h3, .faq-band p { grid-column: auto; }
+    }
+
+    .cluster-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px;
+    }
+    @media (max-width: 720px) { .cluster-grid { grid-template-columns: 1fr; } }
+    .guide-link-tile {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      padding: 22px; background: var(--paper-tile); color: var(--paper-ink);
+      text-decoration: none; transition: background-color 180ms ease, color 180ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .guide-link-tile:hover { background: var(--bg); color: var(--ink); }
+    }
+    .guide-link-tile strong { font-size: 1.15rem; line-height: 1.25; }
+    .guide-link-tile span { font-size: 0.9375rem; opacity: 0.8; }
+
+    .site-footer {
+      background: var(--accent); color: var(--accent-ink);
+      padding: 40px var(--margin);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      font-size: 0.9375rem;
+    }
+    .site-footer a { color: #ffffff; text-underline-offset: 0.2em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">PayoutZero</a>
+    <div class="nav-actions">
+      <a class="btn btn-accent" href="../index.html?demo=1">Open Offline Converter (4-Store Sample)</a>
+      <a class="btn" href="#raw-csv-proofs">Download Raw CSVs</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="guide-hero">
+      <div class="guide-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">PayoutZero</a> / <span>2026 Empirical Benchmark Study</span>
+        </nav>
+        <h1>2026 1099-K Fee Overpayment Benchmark: 8 Seller Profiles Reconciled to $0.00</h1>
+        <p class="lead">
+          We generated 12 full months of deterministic 2026 payout CSVs across 8 realistic Etsy, Shopify, Amazon FBA, and Stripe seller models using published 2026 fee rates—and ran all 13,850 rows through PayoutZero's integer-cent double-entry engine. Here is the exact dollar gap between IRS Form 1099-K gross and actual bank deposits, plus every raw CSV file so you can audit the math yourself.
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn btn-yellow" href="../index.html?demo=1">Drop 4-Store Sample Into Converter (0 Bytes Out)</a>
+          <a class="btn btn-dark" href="#raw-csv-proofs">Download 4 Full-Year Benchmark CSVs</a>
+        </div>
+
+        <div class="kpi-strip" aria-label="Aggregate 8-profile benchmark summary">
+          <div class="kpi-card">
+            <div class="kpi-label">Combined 1099-K Box 1a Gross</div>
+            <div class="kpi-value">$633,000.00</div>
+            <div class="kpi-sub">8 seller profiles · 120 monthly journals</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Deductible Fees, Ads &amp; Refunds</div>
+            <div class="kpi-value">$138,362.08</div>
+            <div class="kpi-sub">18.32% avg fee drag · 21.86% gross-to-net gap</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Est. Overpaid Tax @ 28%</div>
+            <div class="kpi-value">$38,741.38</div>
+            <div class="kpi-sub">Federal + SE tax if filing raw 1099-K gross</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Engine Debit / Credit Diff</div>
+            <div class="kpi-value">$0.00</div>
+            <div class="kpi-sub">13,850 CSV rows · 0c bank clearing drift</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="yellow-band" id="benchmark-matrix">
+      <div class="band-inner band-inner--wide">
+        <h2>The 8-Profile 2026 Gross-to-Net Benchmark Matrix</h2>
+        <p class="prose-max">
+          Every row below comes directly from running <code>scripts/run_benchmark_study.mjs</code> against <code>core/engine.js</code> with <code>marginalTaxRate = 0.28</code> (combined Federal income + 15.3% self-employment marginal tax). <strong>Disclosure:</strong> these are modeled fee-schedule benchmarks built from published 2026 platform rates—not cherry-picked customer anecdotes—so every figure is 100% reproducible.
+        </p>
+
+        <div class="table-wrap" data-ui>
+          <table>
+            <thead>
+              <tr>
+                <th>2026 Seller Profile &amp; Fee Schedule</th>
+                <th class="num">1099-K Box 1a Gross</th>
+                <th class="num">Fees, Ads &amp; Labels</th>
+                <th class="num">Fee Drag</th>
+                <th class="num">Refunds &amp; Rebates</th>
+                <th class="num">True Net Bank Deposits</th>
+                <th class="num">Overpaid Tax @ 28%</th>
+                <th class="num">Diff</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Etsy Craft Shop</strong>
+                  <span class="profile-sub">6.5% tx + 3%+$0.25 processing + $0.20 listing + USPS labels + 1.5% refunds</span>
+                </td>
+                <td class="num">$18,000.00</td>
+                <td class="num">-$3,387.81</td>
+                <td class="num">18.82%</td>
+                <td class="num">-$269.96</td>
+                <td class="num"><strong>$14,342.23</strong></td>
+                <td class="num tax-hit">$1,024.18</td>
+                <td class="num">$0.00</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Etsy Scaling Shop</strong> (Offsite Ads)
+                  <span class="profile-sub">Standard fees + mandatory 12% Offsite Ads (25% orders) + 2.5% Etsy Ads + labels</span>
+                </td>
+                <td class="num">$65,000.00</td>
+                <td class="num">-$15,212.05</td>
+                <td class="num">23.40%</td>
+                <td class="num">-$1,594.60</td>
+                <td class="num"><strong>$48,193.35</strong></td>
+                <td class="num tax-hit">$4,705.86</td>
+                <td class="num">$0.00</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Etsy High-Volume</strong>
+                  <span class="profile-sub">Standard fees + 12% Offsite Ads (22% orders) + 4.5% Etsy Ads + labels + 3.2% refunds</span>
+                </td>
+                <td class="num">$145,000.00</td>
+                <td class="num">-$35,539.41</td>
+                <td class="num">24.51%</td>
+                <td class="num">-$4,629.31</td>
+                <td class="num"><strong>$104,831.28</strong></td>
+                <td class="num tax-hit">$11,247.24</td>
+                <td class="num">$0.00</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Shopify DTC Store</strong>
+                  <span class="profile-sub">2.9%+$0.30 Shopify Payments + 7.5% shipping label deductions + 3.5% refunds</span>
+                </td>
+                <td class="num">$48,000.00</td>
+                <td class="num">-$5,136.11</td>
+                <td class="num">10.70%</td>
+                <td class="num">-$1,680.01</td>
+                <td class="num"><strong>$41,183.88</strong></td>
+                <td class="num tax-hit">$1,908.51</td>
+                <td class="num">$0.00</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Shopify Scaling Store</strong>
+                  <span class="profile-sub">78% domestic (2.9%+$0.30) + 22% intl/Amex (3.9%+$0.30) + labels + 4.2% refunds</span>
+                </td>
+                <td class="num">$180,000.00</td>
+                <td class="num">-$18,267.43</td>
+                <td class="num">10.15%</td>
+                <td class="num">-$7,560.00</td>
+                <td class="num"><strong>$154,172.57</strong></td>
+                <td class="num tax-hit">$7,231.68</td>
+                <td class="num">$0.00</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Amazon FBA Seller</strong> (v2 CSV)*
+                  <span class="profile-sub">7-line preamble · 15% referral + FBA pick/pack + 2% storage + 5.5% PPC + 4.5% refunds</span>
+                </td>
+                <td class="num">$85,000.00</td>
+                <td class="num">-$31,951.65</td>
+                <td class="num">37.59%</td>
+                <td class="num">-$4,271.99</td>
+                <td class="num"><strong>$48,776.36</strong></td>
+                <td class="num tax-hit">$10,142.62</td>
+                <td class="num">$0.00</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Stripe Digital / Consulting</strong>
+                  <span class="profile-sub">72% domestic (2.9%+$0.30) + 28% intl (+1.5%) + 3.0% unrefunded-fee refunds</span>
+                </td>
+                <td class="num">$60,000.00</td>
+                <td class="num">-$2,158.46</td>
+                <td class="num">3.60%</td>
+                <td class="num">-$1,799.99</td>
+                <td class="num"><strong>$56,041.55</strong></td>
+                <td class="num tax-hit">$1,108.37</td>
+                <td class="num">$0.00</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Multi-Channel Side Seller</strong>
+                  <span class="profile-sub">$14k Etsy + $11k Shopify + $7k Stripe reconciled in 1 batch (36 monthly journals)</span>
+                </td>
+                <td class="num">$32,000.00</td>
+                <td class="num">-$4,326.75</td>
+                <td class="num">13.52%</td>
+                <td class="num">-$576.55</td>
+                <td class="num"><strong>$27,096.70</strong></td>
+                <td class="num tax-hit">$1,372.92</td>
+                <td class="num">$0.00</td>
+              </tr>
+              <tr class="row-total">
+                <td>TOTAL (8 Profiles · 120 Journals · 13,850 CSV Rows)</td>
+                <td class="num">$633,000.00</td>
+                <td class="num">-$115,979.67</td>
+                <td class="num">18.32%</td>
+                <td class="num">-$22,382.41</td>
+                <td class="num">$494,637.92</td>
+                <td class="num tax-hit">$38,741.38</td>
+                <td class="num">$0.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="shield-note">
+          <strong>*Amazon Marketplace Facilitator Tax Note:</strong> In the $85,000.00 Amazon FBA CSV, buyers also paid <code>$6,341.17</code> in state sales tax that Amazon collected and immediately withheld under Marketplace Facilitator laws (netting to <code>$0.00</code> cash to the seller). Because Amazon excludes facilitator-withheld tax from Form 1099-K Box 1a, we also exclude that <code>$6,341.17</code> from the <code>$10,142.62</code> tax overpayment calculation above so the tax shield is never artificially inflated.
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-band" id="raw-csv-proofs">
+      <div class="band-inner">
+        <h2>Download Raw 2026 Benchmark CSVs &amp; Verify Offline</h2>
+        <p class="prose-max">
+          Do not take our table on faith. Download any of these four full-year 2026 CSV files, open them in Excel to audit the raw line items, or open <a href="../index.html" style="color:#ffe927;font-weight:700;">PayoutZero</a> with browser DevTools → Network tab open and drag them in—you will watch <code>0 bytes</code> leave your machine and every monthly journal reconcile to <code>$0.00</code> diff.
+        </p>
+
+        <div class="sample-grid">
+          <article class="sample-card sample-card--etsy">
+            <div>
+              <h3>Etsy Scaling Shop (2026 Full Year)</h3>
+              <p class="sample-meta">$65,000.00 gross · 2,746 CSV rows · 12 monthly journals · 261.1 KB</p>
+              <p>Includes 3%+$0.25 processing, 6.5% transaction fees, $0.20 listings, mandatory 12% Offsite Ads on 25% of orders, Etsy Ads, USPS labels, and refunds.</p>
+            </div>
+            <div class="sample-actions">
+              <a class="btn btn-accent" href="../samples/etsy_2026_benchmark.csv" download="etsy_2026_benchmark.csv">Download etsy_2026_benchmark.csv</a>
+            </div>
+          </article>
+
+          <article class="sample-card sample-card--shopify">
+            <div>
+              <h3>Shopify DTC Store (2026 Full Year)</h3>
+              <p class="sample-meta">$48,000.00 gross · 516 CSV rows · 12 monthly journals · 76.0 KB</p>
+              <p>Includes Shopify Payments 2.9%+$0.30 charges, unrefunded-fee customer refunds, Shopify Shipping label payout adjustments, and monthly payouts.</p>
+            </div>
+            <div class="sample-actions">
+              <a class="btn btn-accent" href="../samples/shopify_2026_benchmark.csv" download="shopify_2026_benchmark.csv">Download shopify_2026_benchmark.csv</a>
+            </div>
+          </article>
+
+          <article class="sample-card sample-card--amazon">
+            <div>
+              <h3>Amazon FBA Seller (2026 Full Year)</h3>
+              <p class="sample-meta">$85,000.00 seller gross · 1,048 CSV rows · 7-line preamble · 245.8 KB</p>
+              <p>Includes authentic 7-line Seller Central preamble, 15% referral fees, FBA fulfillment, 2% storage, 5.5% Sponsored Ads, refunds with 20% admin fee, and $6,341.17 withheld tax.</p>
+            </div>
+            <div class="sample-actions">
+              <a class="btn btn-accent" href="../samples/amazon_fba_2026_benchmark.csv" download="amazon_fba_2026_benchmark.csv">Download amazon_fba_2026_benchmark.csv</a>
+            </div>
+          </article>
+
+          <article class="sample-card sample-card--stripe">
+            <div>
+              <h3>Stripe Digital / Consulting (2026 Full Year)</h3>
+              <p class="sample-meta">$60,000.00 gross · 424 CSV rows · 12 monthly journals · 50.7 KB</p>
+              <p>Includes lowercase <code>usd</code> currency codes, 72% domestic (2.9%+$0.30) + 28% international (+1.5%), unrefunded-fee refunds, and monthly Stripe payouts.</p>
+            </div>
+            <div class="sample-actions">
+              <a class="btn btn-accent" href="../samples/stripe_2026_benchmark.csv" download="stripe_2026_benchmark.csv">Download stripe_2026_benchmark.csv</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="hero-cta-row" style="margin-top:24px;">
+          <a class="btn btn-yellow" href="../index.html?demo=1">1-Click Test Inside PayoutZero (DevTools Network = 0 Bytes)</a>
+          <a class="btn" href="../index.html">Open Empty Dropzone For Your Downloaded CSVs</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-band" id="manual-qbo-template">
+      <div class="band-inner">
+        <h2>Do It Manually in Excel for Free: The 7-Column QBO Journal Split</h2>
+        <p class="prose-max">
+          You do not need any paid software to stop overpaying taxes on raw 1099-K gross. Here is the exact QuickBooks Online 7-column journal structure produced for our <strong>Etsy Scaling Shop ($65,000.00 gross)</strong> across 2026—copy this exact layout into Excel if you prefer summing your 12 Etsy Monthly Statements by hand:
+        </p>
+
+        <div class="table-wrap" data-ui>
+          <table>
+            <thead>
+              <tr>
+                <th>Journal No.</th>
+                <th>Account Name (QBO)</th>
+                <th>Xero Code</th>
+                <th>Category Purpose</th>
+                <th class="num">Debits</th>
+                <th class="num">Credits</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PZ-ETS-2026</td>
+                <td>E-Commerce Sales</td>
+                <td>200</td>
+                <td>Matches Form 1099-K Box 1a Gross Sales</td>
+                <td class="num"></td>
+                <td class="num">$65,000.00</td>
+              </tr>
+              <tr>
+                <td>PZ-ETS-2026</td>
+                <td>Sales Returns &amp; Refunds</td>
+                <td>210</td>
+                <td>Customer refunds (contra-revenue)</td>
+                <td class="num">$1,594.60</td>
+                <td class="num"></td>
+              </tr>
+              <tr>
+                <td>PZ-ETS-2026</td>
+                <td>Marketplace Selling Fees</td>
+                <td>404</td>
+                <td>6.5% tx + 3%+$0.25 processing + $0.20 listing (net of refund credits)</td>
+                <td class="num">$6,349.60</td>
+                <td class="num"></td>
+              </tr>
+              <tr>
+                <td>PZ-ETS-2026</td>
+                <td>FBA &amp; Shipping Label Costs</td>
+                <td>405</td>
+                <td>USPS / UPS Etsy shipping labels</td>
+                <td class="num">$5,332.14</td>
+                <td class="num"></td>
+              </tr>
+              <tr>
+                <td>PZ-ETS-2026</td>
+                <td>Marketplace Advertising</td>
+                <td>400</td>
+                <td>Mandatory 12% Offsite Ads + Etsy Ads click charges</td>
+                <td class="num">$3,530.31</td>
+                <td class="num"></td>
+              </tr>
+              <tr>
+                <td>PZ-ETS-2026</td>
+                <td>Marketplace Clearing Account</td>
+                <td>1200</td>
+                <td>Net cash transferred to Checking (matches bank feed)</td>
+                <td class="num">$48,193.35</td>
+                <td class="num"></td>
+              </tr>
+              <tr class="row-total">
+                <td colspan="4">DOUBLE-ENTRY EQUILIBRIUM CHECK (DEBITS == CREDITS)</td>
+                <td class="num">$65,000.00</td>
+                <td class="num">$65,000.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin:36px 0 10px;font-size:1.35rem;">Methodology &amp; Reproducibility Rules</h3>
+        <div class="method-grid">
+          <div class="method-card">
+            <h3>1. Integer-Cent Math Only</h3>
+            <p>Every transaction in <code>core/engine.js</code> is parsed to integer cents via <code>parseCents()</code>. No IEEE-754 floating-point math touches ledger totals, guaranteeing <code>balanceDiff === 0</code> and <code>auditDiff === 0</code> across all 120 monthly journals.</p>
+          </div>
+          <div class="method-card">
+            <h3>2. Published 2026 Fee Rates</h3>
+            <p>Etsy uses <code>6.5%</code> tx + <code>3%+$0.25</code> processing + <code>$0.20</code> listing + <code>12%</code> Offsite Ads; Shopify uses <code>2.9%+$0.30</code> (<code>3.9%+$0.30</code> intl/Amex); Amazon uses <code>15%</code> referral + FBA pick/pack + <code>20%</code> refund admin fee (capped at <code>$5.00</code>); Stripe uses <code>2.9%+$0.30</code> + <code>1.5%</code> intl.</p>
+          </div>
+          <div class="method-card">
+            <h3>3. Zero Floating-Fee Shortcuts</h3>
+            <p>Per-order fixed fees (<code>$0.25</code>, <code>$0.20</code>, <code>$0.30</code>) are applied individually to every single order row across realistic seasonal order distributions—not approximated with flat annual averages.</p>
+          </div>
+          <div class="method-card">
+            <h3>4. 0-Byte Outbound Verification</h3>
+            <p>Every page serves <code>Content-Security-Policy: connect-src 'none'</code>. Open DevTools → Network, drop any of the 4 CSVs into <code>../index.html</code>, and verify zero outbound requests occur.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Frequently asked questions">
+      <article class="faq-band faq-band--dark">
+        <h3>Are these 8 profiles real customer tax returns or modeled benchmarks?</h3>
+        <p>They are 100% deterministic, reproducible computational benchmarks generated from published 2026 Etsy, Shopify, Amazon FBA, and Stripe fee schedules and reconciled row-by-row in integer cents through <code>core/engine.js</code>. We publish the exact raw CSVs so any seller, bookkeeper, or CPA can verify every penny independently in Excel or browser DevTools.</p>
+      </article>
+      <article class="faq-band faq-band--light">
+        <h3>Why did you exclude Amazon Marketplace Facilitator sales tax from the 1099-K overpayment math?</h3>
+        <p>Under Marketplace Facilitator laws, Amazon collects and remits state sales tax directly (<code>$6,341.17</code> in our $85,000 FBA benchmark) and excludes facilitator-withheld tax from Form 1099-K Box 1a. Excluding it ensures our <code>$10,142.62</code> estimated tax shield reflects only genuine deductible fees, FBA fulfillment, storage, PPC ads, and refunds.</p>
+      </article>
+      <article class="faq-band faq-band--dark">
+        <h3>How can I verify zero bytes leave my computer when testing these CSVs?</h3>
+        <p>Download any of the four raw benchmark CSVs above, open the PayoutZero offline converter with Chrome or Firefox DevTools open to the Network tab (or turn off Wi-Fi), and drop the files in. Every page enforces <code>Content-Security-Policy: connect-src 'none'</code> at the browser engine level.</p>
+      </article>
+      <article class="faq-band faq-band--light">
+        <h3>Why does a 28% marginal rate apply to solo sellers?</h3>
+        <p>Most US solo sellers filing Schedule C face 12%–22% Federal income tax (after QBI deduction) plus 15.3% self-employment tax (on 92.35% of net earnings, ~14.13% effective)—combining to roughly 26%–35% marginal tax on every un-deducted dollar of raw 1099-K gross.</p>
+      </article>
+    </section>
+
+    <section class="paper-band">
+      <div class="band-inner">
+        <h2>Channel-Specific 2026 Reconciliation Guides</h2>
+        <div class="cluster-grid">
+          <a class="guide-link-tile" href="./etsy-to-quickbooks-without-a2x.html">
+            <strong>How to Import Etsy Payouts into QuickBooks Online Without A2X</strong>
+            <span>Etsy Seller Dashboard → QBO CSV</span>
+          </a>
+          <a class="guide-link-tile" href="./etsy-offsite-ads-fee-deduction-guide.html">
+            <strong>How to Track &amp; Deduct Etsy 12% / 15% Offsite Ads Fees on Your 2026 Taxes</strong>
+            <span>Etsy Monthly Statements</span>
+          </a>
+          <a class="guide-link-tile" href="./shopify-payouts-to-xero-csv.html">
+            <strong>Convert Shopify Payout Transactions CSV into Balanced Xero Manual Journals</strong>
+            <span>Shopify Admin → Xero CSV</span>
+          </a>
+          <a class="guide-link-tile" href="./amazon-1099k-reconciliation-calculator.html">
+            <strong>Amazon 1099-K Reconciliation Calculator: Stop Overpaying Taxes on Gross Payouts</strong>
+            <span>Amazon Seller Central</span>
+          </a>
+          <a class="guide-link-tile" href="./amazon-fba-settlement-to-xero.html">
+            <strong>Import Amazon FBA Settlements into Xero Without Breaking on the 7-Line Preamble</strong>
+            <span>Amazon FBA → Xero CSV</span>
+          </a>
+          <a class="guide-link-tile" href="./stripe-fees-to-quickbooks-journal.html">
+            <strong>How to Record Stripe Gross Sales, Processing Fees &amp; Refunds in QuickBooks Online</strong>
+            <span>Stripe Dashboard → QBO CSV</span>
+          </a>
+          <a class="guide-link-tile" href="./uk-self-assessment-etsy-csv.html">
+            <strong>UK Self Assessment Etsy CSV Guide: Reconcile Gross Turnover &amp; Allowable Expenses Offline</strong>
+            <span>HMRC SA103 &amp; Xero</span>
+          </a>
+          <a class="guide-link-tile" href="./offline-a2x-alternative-2026.html">
+            <strong>The Offline A2X Alternative for 2026: $19 Once vs $348–$1,188/Year</strong>
+            <span>TCO Comparison</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>PayoutZero</strong> · Deterministic integer-cent accounting engine · <a href="../index.html">Open Converter</a> · <a href="../index.html?demo=1">4-Store Demo</a></div>
+    <div>Zero telemetry, zero server uploads (CSP connect-src none)</div>
+  </footer>
+</body>
+</html>
