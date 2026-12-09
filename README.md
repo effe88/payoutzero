@@ -1,6 +1,7 @@
 # PayoutZero — Offline Etsy, Shopify, Amazon & Stripe to QuickBooks & Xero
 
 **Live Offline Web App:** https://effe88.github.io/payoutzero/  
+**Live Chrome Web Store Extension (0 Permissions):** https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo  
 **Privacy Policy (Strict `connect-src 'none'`):** https://effe88.github.io/payoutzero/privacy.html
 
 PayoutZero converts raw marketplace payout and monthly statement CSVs from **Etsy, Shopify Payments, Amazon Seller Central (v2 settlement reports with 7-line preamble skip), and Stripe** into **cent-balanced QuickBooks Online (7-column) & Xero (signed-amount) journal CSVs** plus a native 3-tab **1099-K Tax P&L `.xlsx` workbook** — **100% locally inside browser RAM with zero cloud uploads and zero store OAuth tokens.**
