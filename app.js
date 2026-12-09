@@ -557,8 +557,15 @@
   updateProUI();
   setLiveChannel('etsy');
 
-  if (new URLSearchParams(window.location.search).get('demo') === '1') {
+  const qs = new URLSearchParams(window.location.search);
+  if (qs.get('demo') === '1') {
     state.files = S.SAMPLE_BUNDLE.map((x) => ({ name: x.name, content: x.content }));
     runAnalysis();
+  }
+  if (qs.get('unlocked') === '1' || qs.get('checkout_id')) {
+    openModal();
+    const msg = document.getElementById('licenseMsg');
+    msg.style.color = '#ffe927';
+    msg.textContent = 'Payment confirmed via Polar.sh! Paste the PZ-PRO- or PZ-CPA- license key from your Polar receipt email above to activate unlimited exports.';
   }
 })();

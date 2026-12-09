@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none';" />
+  <title>Why Your 2026 Etsy 1099-K Does Not Match Bank Deposits (Exact Schedule C Fix) | PayoutZero</title>
+  <meta name="description" content="Reconcile why your 2026 Etsy 1099-K Box 1a ($65,000.00 gross) exceeds bank deposits ($48,193.35). Exact Schedule C proof across 6.5% tx fees, 3%+$0.25 processing, shipping labels, 12% Offsite Ads, and refunds — saving $4,705.86 in tax offline." />
+  <link rel="canonical" href="https://effe88.github.io/payoutzero/guides/etsy-1099k-does-not-match-bank-deposits.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Why Your 2026 Etsy 1099-K Does Not Match Bank Deposits (Exact Schedule C Fix) — PayoutZero" />
+  <meta property="og:description" content="Reconcile why your 2026 Etsy 1099-K Box 1a ($65,000.00 gross) exceeds bank deposits ($48,193.35). Exact Schedule C proof across 6.5% tx fees, 3%+$0.25 processing, shipping labels, 12% Offsite Ads, and refunds — saving $4,705.86 in tax offline." />
+  <meta property="og:url" content="https://effe88.github.io/payoutzero/guides/etsy-1099k-does-not-match-bank-deposits.html" />
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/jost_2.woff2" crossorigin />
+  <link rel="stylesheet" href="../fonts.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is my Etsy 1099-K higher than my actual bank deposits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "IRS rules require Etsy to report unadjusted gross payment volume in Form 1099-K Box 1a—including funds Etsy immediately kept for 6.5% transaction fees, 3%+$0.25 payment processing, $0.20 listing fees, USPS/UPS shipping labels, 12%–15% Offsite Ads, and later customer refunds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I report my Etsy 1099-K gross or my bank deposits on Schedule C?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Report your 1099-K gross receipts on Schedule C Line 1 so your return matches IRS records, then deduct refunds on Line 2, Etsy/Offsite Ads on Line 8, transaction and processing fees on Line 10, and Etsy shipping labels under postage/shipping. That reconciles down to your exact net bank deposits without triggering a CP2000 notice or overpaying tax."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I verify the $65,000.00 to $48,193.35 math on my own computer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Download etsy_2026_benchmark.csv linked on this page, open PayoutZero or the live Chrome Web Store extension with browser DevTools Network tab open, and drop the file in. All 2,746 rows reconcile to $0.00 diff in local browser RAM."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PayoutZero",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web Browser (Chrome, Edge, Firefox, Safari) & Chrome Extension",
+  "url": "https://effe88.github.io/payoutzero/",
+  "description": "100% offline browser-based e-commerce accounting converter turning Etsy, Shopify, Amazon, and Stripe CSVs into cent-balanced QuickBooks Online & Xero journals and 1099-K Tax P&L Excel workbooks.",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free Tier (1 Period)",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "PayoutZero Pro (2026 Tax Pass)",
+      "price": "19.00",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Bookkeeper Multi-Client",
+      "price": "59.00",
+      "priceCurrency": "USD"
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #191919;
+      --surface: #242424;
+      --ink: #ffffff;
+      --accent: #0c7866;
+      --accent-deep: #075246;
+      --accent-ink: #ffffff;
+      --chapter: #d71e1e;
+      --chapter-ink: #ffffff;
+      --paper: #f5f5f5;
+      --paper-tile: #e5e5e3;
+      --paper-ink: #111111;
+      --yellow: #ffe927;
+      --yellow-ink: #111111;
+      --cobalt: #1e4bd7;
+      --font-sans: 'Jost', sans-serif;
+      --margin: clamp(20px, 3vw, 44px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; width: 100%; max-width: 100%; overflow-x: clip;
+      background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--yellow); color: var(--yellow-ink); }
+    :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+    code {
+      font-family: monospace; font-size: 0.88em;
+      background: #242424; color: #ffe927; padding: 2px 6px;
+    }
+    .paper-band code { background: #e5e5e3; color: #111111; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 0 20px; border: 0; border-radius: 0;
+      font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 500;
+      text-decoration: none; cursor: pointer;
+      background: var(--ink); color: var(--paper-ink);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .btn-accent { background: var(--accent); color: var(--accent-ink); }
+    .btn-dark { background: var(--bg); color: var(--ink); }
+    .btn-yellow { background: var(--yellow); color: var(--yellow-ink); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { background: var(--yellow); color: var(--yellow-ink); }
+      .btn-accent:hover { background: var(--accent-deep); color: var(--accent-ink); }
+      .btn-dark:hover { background: #000000; color: var(--ink); }
+    }
+
+    .site-header {
+      background: var(--bg); color: var(--ink);
+      padding: 20px var(--margin);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .wordmark {
+      font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none;
+    }
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .guide-hero {
+      background: var(--chapter); color: var(--chapter-ink);
+      padding: 56px var(--margin) 64px;
+    }
+    .guide-hero-inner { max-width: 1040px; }
+    .breadcrumb { font-size: 0.9375rem; margin-bottom: 20px; opacity: 0.9; }
+    .breadcrumb a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+    .guide-hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 4.4vw, 3.6rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.02;
+    }
+    .guide-hero .lead { margin: 0 0 28px; max-width: 62ch; font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem); }
+    .hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .paper-band {
+      background: var(--paper); color: var(--paper-ink);
+      padding: 64px var(--margin);
+    }
+    .dark-band {
+      background: var(--bg); color: var(--ink);
+      padding: 64px var(--margin);
+    }
+    .yellow-band {
+      background: var(--yellow); color: var(--yellow-ink);
+      padding: 64px var(--margin);
+    }
+    .band-inner { max-width: 1040px; }
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(1.75rem, 3vw, 2.75rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.04;
+      text-transform: uppercase;
+    }
+    .steps-ol {
+      margin: 24px 0 0; padding-left: 24px;
+      display: flex; flex-direction: column; gap: 14px;
+      max-width: 68ch;
+    }
+    .steps-ol li { padding-left: 6px; }
+    .steps-ol a { color: inherit; font-weight: 700; text-underline-offset: 0.2em; }
+
+    .table-wrap { overflow-x: auto; margin-top: 24px; background: #ffffff; color: #111111; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+    th {
+      text-align: left; font-size: 0.875rem; font-weight: 700; padding: 10px 12px;
+      border-bottom: 2px solid #191919; white-space: nowrap;
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid #e2e2de; vertical-align: top; }
+    th.num, td.num { text-align: right; white-space: nowrap; }
+    tr.row-total td { background: var(--accent); color: #ffffff; font-weight: 700; }
+
+    .shield-note {
+      margin-top: 20px; padding: 18px 22px; background: var(--bg); color: var(--ink);
+      max-width: 68ch;
+    }
+
+    .compare-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 24px;
+    }
+    @media (max-width: 720px) { .compare-grid { grid-template-columns: 1fr; } }
+    .cmp-tile { padding: 28px; }
+    .cmp-tile--saas { background: var(--surface); color: var(--ink); }
+    .cmp-tile--pro { background: var(--accent); color: var(--accent-ink); }
+    .cmp-tile h3 { margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; }
+    .cmp-price { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin: 10px 0 18px; font-variant-numeric: tabular-nums; }
+    .cmp-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+
+    .faq-band {
+      padding: 44px var(--margin);
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px;
+    }
+    .faq-band--dark { background: var(--bg); color: var(--ink); }
+    .faq-band--light { background: var(--paper); color: var(--paper-ink); }
+    .faq-band h3 { grid-column: 1 / 6; margin: 0; font-size: 1.45rem; font-weight: 700; line-height: 1.15; }
+    .faq-band p { grid-column: 7 / 13; margin: 0; max-width: 58ch; }
+    @media (max-width: 820px) {
+      .faq-band { grid-template-columns: 1fr; gap: 12px; }
+      .faq-band h3, .faq-band p { grid-column: auto; }
+    }
+
+    .cluster-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px;
+    }
+    @media (max-width: 720px) { .cluster-grid { grid-template-columns: 1fr; } }
+    .guide-link-tile {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      padding: 22px; background: var(--paper-tile); color: var(--paper-ink);
+      text-decoration: none; transition: background-color 180ms ease, color 180ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .guide-link-tile:hover { background: var(--bg); color: var(--ink); }
+    }
+    .guide-link-tile strong { font-size: 1.15rem; line-height: 1.25; }
+    .guide-link-tile span { font-size: 0.9375rem; opacity: 0.8; }
+
+    .site-footer {
+      background: var(--accent); color: var(--accent-ink);
+      padding: 40px var(--margin);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      font-size: 0.9375rem;
+    }
+    .site-footer a { color: #ffffff; text-underline-offset: 0.2em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">PayoutZero</a>
+    <div class="nav-actions">
+      <a class="btn btn-accent" href="../index.html?demo=1">Load 4-Store Sample</a>
+      <a class="btn" href="../index.html">Open Offline Converter</a>
+      <a class="btn" href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="guide-hero">
+      <div class="guide-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">PayoutZero</a> / <span>2026 Tax Season Guides</span>
+        </nav>
+        <h1>Why Your 2026 Etsy 1099-K Does Not Match Your Bank Deposits (And Exact Schedule C Reconciliation)</h1>
+        <p class="lead">Opened your 2026 Etsy Form 1099-K and panicked because Box 1a is $16,806.65 higher than what hit your checking account? You did not miscount deposits—Etsy reports gross payment volume before deducting 6.5% transaction fees, 3%+$0.25 processing, shipping labels, 12% Offsite Ads, and refunds. Reconcile all 12 months offline in integer cents.</p>
+        <div class="hero-cta-row">
+          <a class="btn btn-dark" href="../index.html">Open Offline Converter</a>
+          <a class="btn" href="../index.html?demo=1">Test With 4-Store Sample</a>
+          <a class="btn" href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a>
+          <a class="btn btn-yellow" href="../samples/etsy_2026_benchmark.csv" download="etsy_2026_benchmark.csv">Download Etsy 2026 Benchmark CSV ($65k)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-band">
+      <div class="band-inner">
+        <h2>Export From Etsy Shop Manager (Monthly Statements)</h2>
+        <p>Follow this exact path to download your raw payout CSV and reconcile it into cent-balanced books inside browser RAM.</p>
+        <ol class="steps-ol">
+          <li>Sign in to Etsy Shop Manager → <strong>Finances → Monthly Statements</strong> and download all 12 monthly CSVs for 2026 (<code>etsy_statement_2026_01.csv</code> through <code>2026_12.csv</code>).</li>
+          <li>Want to verify the exact Schedule C math first? Download our full-year proof CSV <a href="../samples/etsy_2026_benchmark.csv" download="etsy_2026_benchmark.csv">etsy_2026_benchmark.csv</a> ($65,000.00 gross, 2,746 rows) or install the <a href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Free PayoutZero Chrome Extension</a>.</li>
+          <li>Drop all 12 Etsy CSVs (or the benchmark CSV) into <a href="../index.html">PayoutZero</a>. Every row is parsed locally in browser RAM with strict <code>connect-src 'none'</code>—zero store OAuth tokens and zero bytes uploaded.</li>
+          <li>Inspect the <strong>1099-K Tax Shield</strong> bridge: Gross Sales (<code>$65,000.00</code>) minus Customer Refunds (<code>-$1,594.60</code>), Etsy Selling &amp; Processing Fees (<code>-$6,349.60</code>), USPS/UPS Shipping Labels (<code>-$5,332.14</code>), and 12% Offsite Ads + Etsy Ads (<code>-$3,530.31</code>) equals exact Net Bank Deposits (<code>$48,193.35</code>).</li>
+          <li>Export the <strong>QuickBooks Online 7-Column CSV</strong>, <strong>Xero Manual Journal CSV</strong>, or <strong>3-Tab Tax P&amp;L Excel (.xlsx)</strong> workbook for Schedule C lines 1, 2, 8, 10, and 27.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="yellow-band">
+      <div class="band-inner">
+        <h2>The $16,806.65 Etsy 1099-K vs Bank Deposit Gap (Verified Integer-Cent Proof)</h2>
+        <p style="max-width:68ch;">IRS Form 1099-K Box 1a reports <strong>unadjusted gross payment volume</strong> before Etsy nets out selling fees, payment processing, shipping labels, Offsite Ads, and subsequent refunds. On our verified <a href="../samples/etsy_2026_benchmark.csv" download="etsy_2026_benchmark.csv">2026 Etsy Scaling Shop benchmark</a> (<code>$65,000.00</code> gross across 2,746 CSV rows), only <code>$48,193.35</code> actually hits checking—leaving a <strong><code>$16,806.65</code> deduction gap</strong>. Filing taxes on raw 1099-K gross at a 28% combined Federal + Self-Employment rate overpays <strong><code>$4,705.86</code></strong> in unnecessary tax, while booking only net deposits triggers an IRS CP2000 mismatch notice. Reconciling both on Schedule C matches your 1099-K to the penny while claiming every deduction.</p>
+        <div class="table-wrap" data-ui>
+          <table>
+            <thead>
+              <tr>
+                <th>2026 Etsy 1099-K Box 1a → Bank Deposit Bridge (etsy_2026_benchmark.csv)</th>
+                <th class="num">Amount</th>
+                <th>Accounting and Tax Impact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+              <td>Form 1099-K Box 1a Gross Sales (E-Commerce Sales Credit)</td>
+              <td class="num">$65,000.00</td>
+              <td>Schedule C Line 1 Gross Receipts (matches 1099-K)</td>
+            </tr>
+            <tr>
+              <td>6.5% Tx + 3%+$0.25 Processing + $0.20 Listings (net)</td>
+              <td class="num">-$6,349.60</td>
+              <td>Schedule C Line 10 Commissions &amp; Fees (Marketplace Selling Fees)</td>
+            </tr>
+            <tr>
+              <td>USPS / UPS Etsy Shipping Labels Purchased</td>
+              <td class="num">-$5,332.14</td>
+              <td>Schedule C Line 27a / Postage (FBA &amp; Shipping Label Costs)</td>
+            </tr>
+            <tr>
+              <td>12% Mandatory Offsite Ads + Etsy Ads Clicks</td>
+              <td class="num">-$3,530.31</td>
+              <td>Schedule C Line 8 Advertising (Marketplace Advertising)</td>
+            </tr>
+            <tr>
+              <td>Customer Refunds (Contra-Revenue)</td>
+              <td class="num">-$1,594.60</td>
+              <td>Schedule C Line 2 Returns &amp; Allowances</td>
+            </tr>
+            <tr class="row-total">
+              <td>True Taxable Net &amp; Bank Deposits ($16,806.65 Gap Cleared)</td>
+              <td class="num">$48,193.35</td>
+              <td>Matches Checking Account ($0.00 diff · $4,705.86 tax saved at 28%)</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="shield-note">
+          <strong>1099-K Tax Shield Note.</strong> Overpaying 28% combined Federal + Self-Employment tax on the $16,806.65 gap costs $4,705.86. Download etsy_2026_benchmark.csv above and drop it into PayoutZero (or the Chrome Web Store extension) to verify every cent offline.
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-band">
+      <div class="band-inner">
+        <h2>Pay Once Instead of $348 to $1,188 Per Year</h2>
+        <div class="compare-grid">
+          <div class="cmp-tile cmp-tile--saas">
+            <h3>A2X and Link My Books</h3>
+            <div class="cmp-price">$348 to $1,188/yr</div>
+            <ul class="cmp-list">
+              <li>Recurring monthly billing forever ($29 to $99/mo)</li>
+              <li>Order-volume tier overages during Q4 spikes</li>
+              <li>Requires persistent OAuth tokens to your store</li>
+              <li>Uploads financial history to external servers</li>
+            </ul>
+          </div>
+          <div class="cmp-tile cmp-tile--pro">
+            <h3>PayoutZero Pro</h3>
+            <div class="cmp-price">$19 once</div>
+            <ul class="cmp-list">
+              <li>Unlimited 12-month merges across all 4 channels</li>
+              <li>Balanced QBO CSV, Xero CSV, and 3-Tab Excel (.xlsx)</li>
+              <li>Strict CSP connect-src none browser offline lock</li>
+              <li>Bookkeeper unlimited-client license available for $59 once</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Frequently asked questions">
+      <article class="faq-band faq-band--dark">
+          <h3>Why is my Etsy 1099-K higher than my actual bank deposits?</h3>
+          <p>IRS rules require Etsy to report unadjusted gross payment volume in Form 1099-K Box 1a—including funds Etsy immediately kept for 6.5% transaction fees, 3%+$0.25 payment processing, $0.20 listing fees, USPS/UPS shipping labels, 12%–15% Offsite Ads, and later customer refunds.</p>
+        </article>
+        <article class="faq-band faq-band--light">
+          <h3>Should I report my Etsy 1099-K gross or my bank deposits on Schedule C?</h3>
+          <p>Report your 1099-K gross receipts on Schedule C Line 1 so your return matches IRS records, then deduct refunds on Line 2, Etsy/Offsite Ads on Line 8, transaction and processing fees on Line 10, and Etsy shipping labels under postage/shipping. That reconciles down to your exact net bank deposits without triggering a CP2000 notice or overpaying tax.</p>
+        </article>
+        <article class="faq-band faq-band--dark">
+          <h3>How can I verify the $65,000.00 to $48,193.35 math on my own computer?</h3>
+          <p>Download etsy_2026_benchmark.csv linked on this page, open PayoutZero or the live Chrome Web Store extension with browser DevTools Network tab open, and drop the file in. All 2,746 rows reconcile to $0.00 diff in local browser RAM.</p>
+        </article>
+    </section>
+
+    <section class="paper-band">
+      <div class="band-inner">
+        <h2>More 2026 Reconciliation Guides</h2>
+        <div class="cluster-grid">
+          <a class="guide-link-tile" href="./etsy-to-quickbooks-without-a2x.html">
+          <strong>How to Import Etsy Payouts into QuickBooks Online Without A2X</strong>
+          <span>Etsy Seller Dashboard</span>
+        </a>
+        <a class="guide-link-tile" href="./shopify-payouts-to-xero-csv.html">
+          <strong>Convert Shopify Payout Transactions CSV into Balanced Xero Manual Journals</strong>
+          <span>Shopify Admin</span>
+        </a>
+        <a class="guide-link-tile" href="./amazon-1099k-reconciliation-calculator.html">
+          <strong>Amazon 1099-K Reconciliation Calculator: Stop Overpaying Taxes on Gross Payouts</strong>
+          <span>Amazon Seller Central</span>
+        </a>
+        <a class="guide-link-tile" href="./stripe-fees-to-quickbooks-journal.html">
+          <strong>How to Record Stripe Gross Sales, Processing Fees &amp; Refunds in QuickBooks Online</strong>
+          <span>Stripe Dashboard</span>
+        </a>
+        <a class="guide-link-tile" href="./uk-self-assessment-etsy-csv.html">
+          <strong>UK Self Assessment Etsy CSV Guide: Reconcile Gross Turnover &amp; Allowable Expenses Offline</strong>
+          <span>Etsy Shop Manager (UK)</span>
+        </a>
+        <a class="guide-link-tile" href="./etsy-offsite-ads-fee-deduction-guide.html">
+          <strong>How to Track &amp; Deduct Etsy 12% / 15% Offsite Ads Fees on Your 2026 Taxes</strong>
+          <span>Etsy Monthly Statements</span>
+        </a>
+        <a class="guide-link-tile" href="./offline-a2x-alternative-2026.html">
+          <strong>The Offline A2X Alternative for 2026: $19 Once vs $348–$1,188/Year</strong>
+          <span>Etsy, Shopify, Amazon &amp; Stripe</span>
+        </a>
+        <a class="guide-link-tile" href="./amazon-fba-settlement-to-xero.html">
+          <strong>Import Amazon FBA Settlements into Xero Without Breaking on the 7-Line Preamble</strong>
+          <span>Amazon Seller Central</span>
+        </a>
+        <a class="guide-link-tile" href="./amazon-date-range-report-to-quickbooks-online.html">
+          <strong>How to Import Amazon Seller Central Date Range Reports into QuickBooks Online Offline</strong>
+          <span>Amazon Seller Central (Reports Repository)</span>
+        </a>
+        <a class="guide-link-tile" href="./shopify-payouts-reconciliation-journal-entry-template.html">
+          <strong>Shopify Payouts to QuickBooks Online Manual Journal Entry Template (Exact 7-Column CSV)</strong>
+          <span>Shopify Admin (Payout Transactions)</span>
+        </a>
+        <a class="guide-link-tile" href="./2026-1099k-fee-overpayment-benchmark.html">
+          <strong>2026 1099-K Fee Overpayment Benchmark (8 Seller Profiles, Integer-Cent Proof)</strong>
+          <span>Full Dataset &amp; Raw CSV Proofs</span>
+        </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>PayoutZero</strong> · Deterministic integer-cent accounting engine · <a href="../index.html">Open Converter</a> · <a href="../index.html?demo=1">4-Store Demo</a> · <a href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a></div>
+    <div>Zero telemetry, zero server uploads (CSP connect-src none)</div>
+  </footer>
+</body>
+</html>
