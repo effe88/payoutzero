@@ -558,7 +558,8 @@
   setLiveChannel('etsy');
 
   const qs = new URLSearchParams(window.location.search);
-  if (qs.get('demo') === '1') {
+  // Pre-load 4-store Q4 sample by default so every organic visitor immediately sees live $0.00 proof & tax-rate slider (MMM-Bench 2.5x post-proof lift)
+  if (qs.get('empty') !== '1') {
     state.files = S.SAMPLE_BUNDLE.map((x) => ({ name: x.name, content: x.content }));
     runAnalysis();
   }
