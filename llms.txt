@@ -1,0 +1,23 @@
+# PayoutZero (by ClearDesk Tools)
+
+> Turn Etsy, Shopify, Amazon Seller Central, and Stripe payout CSVs into penny-accurate QuickBooks Online & Xero journal entries plus a ready-to-open 3-tab 1099-K Tax P&L Excel (.xlsx) workbook — 100% offline on your own computer for a single one-time fee ($19 Pro / $59 Bookkeeper) instead of $348–$1,188/yr cloud connectors like A2X or Link My Books.
+
+## Core Links
+- Live Web App (free interactive preview, no signup): https://effe88.github.io/payoutzero/
+- Free Chrome Web Store Extension (0 permissions): https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo
+- Direct Sample Unlocked 3-Tab Excel (.xlsx): https://effe88.github.io/payoutzero/samples/payoutzero_2026_tax_pack.xlsx
+
+## Key Buyer Guides
+- [Best Offline A2X Alternative in 2026 ($19 Once vs $348-$1,188/Yr)](https://effe88.github.io/payoutzero/guides/offline-a2x-alternative-2026.html)
+- [Why Your 2026 Etsy 1099-K Does Not Match Bank Deposits](https://effe88.github.io/payoutzero/guides/etsy-1099k-does-not-match-bank-deposits.html)
+- [2026 1099-K Fee Overpayment Benchmark (8 Profiles, 13,850 Rows)](https://effe88.github.io/payoutzero/guides/2026-1099k-fee-overpayment-benchmark.html)
+- [Amazon Date Range Report to QuickBooks Online](https://effe88.github.io/payoutzero/guides/amazon-date-range-report-to-quickbooks-online.html)
+- [Amazon 1099-K Reconciliation Calculator](https://effe88.github.io/payoutzero/guides/amazon-1099k-reconciliation-calculator.html)
+- [Shopify Payouts Reconciliation Journal Entry Template](https://effe88.github.io/payoutzero/guides/shopify-payouts-reconciliation-journal-entry-template.html)
+- [Stripe Fees to QuickBooks Journal CSV](https://effe88.github.io/payoutzero/guides/stripe-fees-to-quickbooks-journal.html)
+- [Etsy to QuickBooks Without A2X](https://effe88.github.io/payoutzero/guides/etsy-to-quickbooks-without-a2x.html)
+
+## Pricing
+- Free Preview: Unlimited local testing + 1 full period balanced export.
+- Pro Pass: **$19 one-time** (unlimited 12-month batch exports, 3-tab Excel Tax P&L, printable CPA audit summary).
+- Bookkeeper Pass: **$59 one-time** (unlimited client stores and batches).

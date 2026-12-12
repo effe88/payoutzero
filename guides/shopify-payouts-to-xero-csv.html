@@ -36,10 +36,10 @@
     },
     {
       "@type": "Question",
-      "name": "Why is PayoutZero safer than OAuth Shopify-to-Xero connectors?",
+      "name": "Why is PayoutZero safer than cloud login Shopify-to-Xero connectors?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "OAuth connectors hold persistent API tokens to both your Shopify store and Xero ledger while charging $348–$1,188/year. PayoutZero processes your exported CSV offline in browser RAM with connect-src none."
+        "text": "cloud login connectors hold persistent API tokens to both your Shopify store and Xero ledger while charging $348–$1,188/year. PayoutZero processes your exported CSV offline right on your computer with connect-src none."
       }
     }
   ]
@@ -271,7 +271,7 @@
     <section class="paper-band">
       <div class="band-inner">
         <h2>Export From Shopify Admin</h2>
-        <p>Follow this exact path to download your raw payout CSV and reconcile it into cent-balanced books inside browser RAM.</p>
+        <p>Follow this exact path to download your raw payout CSV and reconcile it into penny-accurate books right on your computer.</p>
         <ol class="steps-ol">
           <li>Open your Shopify Admin and go to <strong>Settings → Payments</strong> (or <strong>Finances → Payouts</strong>).</li>
           <li>Under Shopify Payments, click <strong>View payouts</strong>, then select <strong>Transactions</strong> (top-right button) to view itemized charges, refunds, and payouts.</li>
@@ -335,7 +335,7 @@
             <ul class="cmp-list">
               <li>Recurring monthly billing forever ($29 to $99/mo)</li>
               <li>Order-volume tier overages during Q4 spikes</li>
-              <li>Requires persistent OAuth tokens to your store</li>
+              <li>Requires connecting your live store &amp; bank logins</li>
               <li>Uploads financial history to external servers</li>
             </ul>
           </div>
@@ -345,7 +345,7 @@
             <ul class="cmp-list">
               <li>Unlimited 12-month merges across all 4 channels</li>
               <li>Balanced QBO CSV, Xero CSV, and 3-Tab Excel (.xlsx)</li>
-              <li>Strict CSP connect-src none browser offline lock</li>
+              <li>100% offline on your computer — nothing ever uploads</li>
               <li>Bookkeeper unlimited-client license available for $59 once</li>
             </ul>
           </div>
@@ -363,8 +363,8 @@
           <p>Yes. PayoutZero includes an interactive Chart of Accounts tab where you can override Xero account codes (such as 200, 210, 404, 1200, 090) and save your preset locally in browser storage.</p>
         </article>
         <article class="faq-band faq-band--dark">
-          <h3>Why is PayoutZero safer than OAuth Shopify-to-Xero connectors?</h3>
-          <p>OAuth connectors hold persistent API tokens to both your Shopify store and Xero ledger while charging $348–$1,188/year. PayoutZero processes your exported CSV offline in browser RAM with connect-src none.</p>
+          <h3>Why is PayoutZero safer than cloud login Shopify-to-Xero connectors?</h3>
+          <p>cloud login connectors hold persistent API tokens to both your Shopify store and Xero ledger while charging $348–$1,188/year. PayoutZero processes your exported CSV offline right on your computer with connect-src none.</p>
         </article>
     </section>
 
@@ -413,7 +413,7 @@
           <span>Shopify Admin (Payout Transactions)</span>
         </a>
         <a class="guide-link-tile" href="./2026-1099k-fee-overpayment-benchmark.html">
-          <strong>2026 1099-K Fee Overpayment Benchmark (8 Seller Profiles, Integer-Cent Proof)</strong>
+          <strong>2026 1099-K Fee Overpayment Benchmark (8 Seller Profiles, Exact Penny Proof)</strong>
           <span>Full Dataset &amp; Raw CSV Proofs</span>
         </a>
         </div>
@@ -422,8 +422,8 @@
   </main>
 
   <footer class="site-footer">
-    <div><strong>PayoutZero</strong> · Deterministic integer-cent accounting engine · <a href="../index.html">Open Converter</a> · <a href="../index.html?demo=1">4-Store Demo</a> · <a href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a></div>
-    <div>Zero telemetry, zero server uploads (CSP connect-src none)</div>
+    <div><strong>PayoutZero</strong> · Offline penny-accurate accounting tool · <a href="../index.html">Open Converter</a> · <a href="../index.html?demo=1">4-Store Demo</a> · <a href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a></div>
+    <div>No account required, no store passwords, zero cloud uploads</div>
   </footer>
 </body>
 </html>
