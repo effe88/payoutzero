@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none';" />
+  <title>Why Your 2026 Stripe 1099-K Does Not Match Bank Deposits (Exact Schedule C &amp; QBO Fix) | PayoutZero</title>
+  <meta name="description" content="Reconcile why your 2026 Stripe Form 1099-K Box 1a exceeds checking account deposits: 2.9%+$0.30 processing fees (never returned on refunds), customer refunds, dispute fees, and Dec 31 payout transit — offline in QuickBooks Online or Xero." />
+  <link rel="canonical" href="https://effe88.github.io/payoutzero/guides/stripe-1099k-does-not-match-bank-deposits.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Why Your 2026 Stripe 1099-K Does Not Match Bank Deposits (Exact Schedule C &amp; QBO Fix) | PayoutZero" />
+  <meta property="og:description" content="Reconcile why your 2026 Stripe Form 1099-K Box 1a exceeds checking account deposits: 2.9%+$0.30 processing fees (never returned on refunds), customer refunds, dispute fees, and Dec 31 payout transit — offline in QuickBooks Online or Xero." />
+  <meta property="og:url" content="https://effe88.github.io/payoutzero/guides/stripe-1099k-does-not-match-bank-deposits.html" />
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/jost_2.woff2" crossorigin />
+  <link rel="stylesheet" href="../fonts.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is my Stripe Form 1099-K higher than the total deposits in my bank account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "IRS rules require Stripe to report unadjusted gross payment volume in Form 1099-K Box 1a—including funds Stripe deducted for 2.9%+$0.30 processing fees, international card and currency conversion fees, $15 chargeback dispute fees, later customer refunds, and late-December charges whose payouts land in January."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Stripe subtract customer refunds or processing fees from Form 1099-K Box 1a?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Form 1099-K Box 1a reports gross processed volume before refunds, chargebacks, or Stripe fees. You must report Box 1a gross receipts on Schedule C Line 1, then deduct customer refunds on Line 2 and Stripe processing and dispute fees on Line 10 so your return matches IRS records without overpaying income tax."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I reconcile Stripe 1099-K in QuickBooks Online without paying $29-$99/month for a cloud sync app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Export your Stripe Balance Change from Activity CSV from Stripe Dashboard (Reports -> Balance -> Balance change from activity), drop it into PayoutZero locally on your own computer, and export a penny-balanced 7-column QuickBooks Online Journal CSV routed through a Stripe Clearing Account plus a 3-tab Excel Tax P&L workbook ($19 one-time after a free preview period)."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PayoutZero",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web Browser (Chrome, Edge, Firefox, Safari) & Chrome Extension",
+  "url": "https://effe88.github.io/payoutzero/",
+  "mainEntityOfPage": "https://effe88.github.io/payoutzero/guides/stripe-1099k-does-not-match-bank-deposits.html",
+  "description": "100% offline accounting converter turning Stripe, Shopify, Etsy, and Amazon payout CSVs into penny-balanced QuickBooks Online & Xero journal entries and 1099-K Tax P&L Excel workbooks.",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free Tier (1 Period)",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "PayoutZero Pro (2026 Tax Pass)",
+      "price": "19.00",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Bookkeeper Multi-Client",
+      "price": "59.00",
+      "priceCurrency": "USD"
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #191919;
+      --surface: #242424;
+      --ink: #ffffff;
+      --accent: #0c7866;
+      --accent-deep: #075246;
+      --accent-ink: #ffffff;
+      --chapter: #d71e1e;
+      --chapter-ink: #ffffff;
+      --paper: #f5f5f5;
+      --paper-tile: #e5e5e3;
+      --paper-ink: #111111;
+      --yellow: #ffe927;
+      --yellow-ink: #111111;
+      --font-sans: 'Jost', sans-serif;
+      --margin: clamp(20px, 3vw, 44px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; width: 100%; max-width: 100%; overflow-x: clip;
+      background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--yellow); color: var(--yellow-ink); }
+    :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+    code {
+      font-family: monospace; font-size: 0.88em;
+      background: #242424; color: #ffe927; padding: 2px 6px;
+    }
+    .paper-band code { background: #e5e5e3; color: #111111; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 0 20px; border: 0; border-radius: 0;
+      font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 500;
+      text-decoration: none; cursor: pointer;
+      background: var(--ink); color: var(--paper-ink);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .btn-accent { background: var(--accent); color: var(--accent-ink); }
+    .btn-dark { background: var(--bg); color: var(--ink); }
+    .btn-yellow { background: var(--yellow); color: var(--yellow-ink); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { background: var(--yellow); color: var(--yellow-ink); }
+      .btn-accent:hover { background: var(--accent-deep); color: var(--accent-ink); }
+      .btn-dark:hover { background: #000000; color: var(--ink); }
+    }
+
+    .site-header {
+      background: var(--bg); color: var(--ink);
+      padding: 20px var(--margin);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .wordmark {
+      font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none;
+    }
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .guide-hero {
+      background: var(--chapter); color: var(--chapter-ink);
+      padding: 56px var(--margin) 64px;
+    }
+    .guide-hero-inner { max-width: 1040px; }
+    .breadcrumb { font-size: 0.9375rem; margin-bottom: 20px; opacity: 0.9; }
+    .breadcrumb a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+    .guide-hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 4.4vw, 3.6rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.02;
+    }
+    .guide-hero .lead { margin: 0 0 28px; max-width: 62ch; font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem); }
+    .hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .paper-band {
+      background: var(--paper); color: var(--paper-ink);
+      padding: 64px var(--margin);
+    }
+    .dark-band {
+      background: var(--bg); color: var(--ink);
+      padding: 64px var(--margin);
+    }
+    .yellow-band {
+      background: var(--yellow); color: var(--yellow-ink);
+      padding: 64px var(--margin);
+    }
+    .band-inner { max-width: 1040px; }
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(1.75rem, 3vw, 2.75rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.04;
+      text-transform: uppercase;
+    }
+    .steps-ol {
+      margin: 24px 0 0; padding-left: 24px;
+      display: flex; flex-direction: column; gap: 14px;
+      max-width: 68ch;
+    }
+    .steps-ol li { padding-left: 6px; }
+    .steps-ol a { color: inherit; font-weight: 700; text-underline-offset: 0.2em; }
+
+    .table-wrap { overflow-x: auto; margin-top: 24px; background: #ffffff; color: #111111; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+    th {
+      text-align: left; font-size: 0.875rem; font-weight: 700; padding: 10px 12px;
+      border-bottom: 2px solid #191919; white-space: nowrap;
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid #e2e2de; vertical-align: top; }
+    th.num, td.num { text-align: right; white-space: nowrap; }
+    tr.row-total td { background: var(--accent); color: #ffffff; font-weight: 700; }
+
+    .shield-note {
+      margin-top: 20px; padding: 18px 22px; background: var(--bg); color: var(--ink);
+      max-width: 68ch;
+    }
+
+    .compare-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 24px;
+    }
+    @media (max-width: 720px) { .compare-grid { grid-template-columns: 1fr; } }
+    .cmp-tile { padding: 28px; }
+    .cmp-tile--saas { background: var(--surface); color: var(--ink); }
+    .cmp-tile--pro { background: var(--accent); color: var(--accent-ink); }
+    .cmp-tile h3 { margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; }
+    .cmp-price { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin: 10px 0 18px; font-variant-numeric: tabular-nums; }
+    .cmp-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+
+    .faq-band {
+      padding: 44px var(--margin);
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px;
+    }
+    .faq-band--dark { background: var(--bg); color: var(--ink); }
+    .faq-band--light { background: var(--paper); color: var(--paper-ink); }
+    .faq-band h3 { grid-column: 1 / 6; margin: 0; font-size: 1.45rem; font-weight: 700; line-height: 1.15; }
+    .faq-band p { grid-column: 7 / 13; margin: 0; max-width: 58ch; }
+    @media (max-width: 820px) {
+      .faq-band { grid-template-columns: 1fr; gap: 12px; }
+      .faq-band h3, .faq-band p { grid-column: auto; }
+    }
+
+    .cluster-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px;
+    }
+    @media (max-width: 720px) { .cluster-grid { grid-template-columns: 1fr; } }
+    .guide-link-tile {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      padding: 22px; background: var(--paper-tile); color: var(--paper-ink);
+      text-decoration: none; transition: background-color 180ms ease, color 180ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .guide-link-tile:hover { background: var(--bg); color: var(--ink); }
+    }
+    .guide-link-tile strong { font-size: 1.15rem; line-height: 1.25; }
+    .guide-link-tile span { font-size: 0.9375rem; opacity: 0.8; }
+
+    .site-footer {
+      background: var(--accent); color: var(--accent-ink);
+      padding: 40px var(--margin);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      font-size: 0.9375rem;
+    }
+    .site-footer a { color: #ffffff; text-underline-offset: 0.2em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">PayoutZero</a>
+    <div class="nav-actions">
+      <a class="btn btn-accent" href="../index.html?demo=1">Load 4-Store Sample</a>
+      <a class="btn" href="../index.html">Open Offline Converter</a>
+      <a class="btn" href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a>
+      <a class="btn" href="../samples/payoutzero_2026_tax_pack.xlsx" download="payoutzero_2026_tax_pack.xlsx">Download Sample Excel (.xlsx)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="guide-hero">
+      <div class="guide-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">PayoutZero</a> / <span>2026 Tax Season Guides</span>
+        </nav>
+        <h1>Why Your 2026 Stripe 1099-K Does Not Match Bank Deposits (Exact Schedule C &amp; QBO Fix)</h1>
+        <p class="lead">Opened your Stripe Form 1099-K and wondered why Box 1a is thousands higher than your actual checking account deposits? Stripe reports gross card charges before deducting 2.9%+$0.30 processing fees, non-returned refund fees, chargebacks, and year-end payout transit. Reconcile the entire year offline down to $0.00.</p>
+        <div class="hero-cta-row">
+          <a class="btn btn-dark" href="../index.html">Open Offline Converter</a>
+          <a class="btn" href="../index.html?demo=1">Test With 4-Store Sample</a>
+          <a class="btn" href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a>
+          <a class="btn btn-yellow" href="../samples/payoutzero_2026_tax_pack.xlsx" download="payoutzero_2026_tax_pack.xlsx">Download Sample Tax Pack (.xlsx)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-band">
+      <div class="band-inner">
+        <h2>4 Exact Causes Behind the Stripe 1099-K vs. Bank Deposit Gap</h2>
+        <p>Follow this exact 5-step export and clearing-account workflow to reconcile Stripe to QuickBooks Online, Xero, and Schedule C without paying monthly sync fees.</p>
+        <ol class="steps-ol">
+          <li><strong>Non-Returned Processing Fees (<code>2.9% + $0.30</code>):</strong> Stripe strips its processing fee from every charge before sending your bank payout—and never returns the original card processing fee when you refund a customer.</li>
+          <li><strong>Customer Refunds &amp; <code>$15</code> Dispute Fees Stay Inside Box 1a:</strong> Form 1099-K Box 1a reports unadjusted gross payment volume only. Every refund and chargeback must be booked explicitly to Returns &amp; Allowances (Schedule C Line 2) and Merchant Fees (Line 10).</li>
+          <li><strong>International Card (+1.5%) &amp; Currency Conversion (+1%) Fees:</strong> Cross-border customers add extra percentage fees that reduce your net deposit without lowering your reported 1099-K Box 1a total.</li>
+          <li><strong>Year-End December 29&ndash;31 Rolling Payout Transit:</strong> Charges captured on December 30 sit inside your 2026 Form 1099-K even when the payout settles in checking on January 2. Using a <code>Stripe Clearing Account</code> isolates transit cash cleanly across year-end.</li>
+          <li><strong>Export &amp; Reconcile Offline in 2 Minutes:</strong> In Stripe Dashboard go to <strong>Reports &rarr; Balance &rarr; Balance change from activity</strong> (export full-year CSV), drop it into <a href="../index.html">PayoutZero</a> on your own computer, and generate a penny-balanced 7-column QuickBooks Online CSV, Xero Manual Journal CSV, and 3-tab Excel Tax P&amp;L workbook.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="yellow-band">
+      <div class="band-inner">
+        <h2>Sample $95,000 Stripe 1099-K to Bank Deposit Bridge ($7,677.50 Gap)</h2>
+        <p style="max-width:68ch;">Filing taxes on raw <code>$95,000.00</code> 1099-K gross without deducting Stripe fees, refunds, and chargeback costs overpays <strong><code>$2,149.70</code></strong> in unnecessary Federal + Self-Employment tax (at 28%). Reporting only net bank deposits (<code>$87,322.50</code>) creates an immediate IRS CP2000 under-reporting mismatch. Recording the full clearing-account journal satisfies both IRS matching and every legal deduction.</p>
+        <div class="table-wrap" data-ui>
+          <table>
+            <thead>
+              <tr>
+                <th>Stripe 1099-K Box 1a &rarr; Bank Deposit Line Item</th>
+                <th class="num">Amount</th>
+                <th>QuickBooks / Xero &amp; Schedule C Mapping</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Form 1099-K Box 1a Gross Charges</strong></td>
+                <td class="num"><strong>$95,000.00</strong></td>
+                <td><strong>Credit Service / E-Commerce Sales (Schedule C Line 1)</strong></td>
+              </tr>
+              <tr>
+                <td>Less: Customer Refunds Issued</td>
+                <td class="num">-$4,250.00</td>
+                <td>Debit Returns &amp; Allowances (Schedule C Line 2)</td>
+              </tr>
+              <tr>
+                <td>Less: Stripe Processing Fees (2.9%+$0.30 + intl/non-returned refund fees)</td>
+                <td class="num">-$3,277.50</td>
+                <td>Debit Merchant Processing Fees (Schedule C Line 10)</td>
+              </tr>
+              <tr>
+                <td>Less: Chargeback Dispute Fees (10 disputes &times; $15)</td>
+                <td class="num">-$150.00</td>
+                <td>Debit Bank &amp; Dispute Charges (Schedule C Line 10)</td>
+              </tr>
+              <tr class="row-total">
+                <td>Net Cash Deposited to Checking (Stripe Clearing Account)</td>
+                <td class="num">$87,322.50</td>
+                <td>Matches Bank Feed ($0.00 Diff &middot; $2,149.70 Tax Saved at 28%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="shield-note">
+          <strong>Zero API Keys or Cloud Syncs Needed:</strong> PayoutZero processes your Stripe CSV strictly on your own computer—zero Stripe account links, zero bank credentials, and zero files ever uploaded.
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-band">
+      <div class="band-inner">
+        <h2>Pay Once Instead of $348 to $1,188 Per Year</h2>
+        <div class="compare-grid">
+          <div class="cmp-tile cmp-tile--saas">
+            <h3>Synder, A2X &amp; Cloud Sync Apps</h3>
+            <div class="cmp-price">$348 to $1,188/yr</div>
+            <ul class="cmp-list">
+              <li>Recurring monthly billing forever ($29 to $99/mo)</li>
+              <li>Duplicate invoice clutter inside QuickBooks Online</li>
+              <li>Requires live Stripe &amp; accounting cloud OAuth tokens</li>
+              <li>Uploads full customer payment history to third-party servers</li>
+            </ul>
+          </div>
+          <div class="cmp-tile cmp-tile--pro">
+            <h3>PayoutZero Pro</h3>
+            <div class="cmp-price">$19 once</div>
+            <ul class="cmp-list">
+              <li>Unlimited 12-month merges across Stripe, Shopify, Etsy &amp; Amazon</li>
+              <li>Penny-balanced QBO 7-Col CSV, Xero CSV &amp; 3-Tab Excel (.xlsx)</li>
+              <li>100% offline on your own computer — zero file uploads</li>
+              <li>Bookkeeper unlimited-client pass available for $59 once</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Frequently asked questions">
+      <article class="faq-band faq-band--dark">
+        <h3>Why is my Stripe Form 1099-K higher than the total deposits in my bank account?</h3>
+        <p>IRS rules require Stripe to report unadjusted gross payment volume in Form 1099-K Box 1a—including funds Stripe kept for 2.9%+$0.30 processing fees, international card fees, $15 dispute fees, later customer refunds, and late-December charges settling in January.</p>
+      </article>
+      <article class="faq-band faq-band--light">
+        <h3>Does Stripe subtract customer refunds or processing fees from Form 1099-K Box 1a?</h3>
+        <p>No. Box 1a always reports gross volume before refunds or processing fees. Report Box 1a gross receipts on Schedule C Line 1, then deduct refunds on Line 2 and Stripe processing and dispute fees on Line 10.</p>
+      </article>
+      <article class="faq-band faq-band--dark">
+        <h3>How do I reconcile Stripe 1099-K in QuickBooks Online without monthly SaaS fees?</h3>
+        <p>Export your Balance Change from Activity CSV from Stripe Dashboard, drop it into PayoutZero on your own computer, import the penny-balanced 7-column Journal Entry CSV into QuickBooks Online, and match your bank feed deposits against your Stripe Clearing Account so it zeroes cleanly to $0.00.</p>
+      </article>
+    </section>
+
+    <section class="paper-band">
+      <div class="band-inner">
+        <h2>More 2026 Reconciliation Guides</h2>
+        <div class="cluster-grid">
+          <a class="guide-link-tile" href="./stripe-fees-to-quickbooks-journal.html">
+            <strong>How to Record Stripe Gross Sales, Processing Fees &amp; Refunds in QuickBooks</strong>
+            <span>Stripe Clearing Account Workflow</span>
+          </a>
+          <a class="guide-link-tile" href="./shopify-1099k-does-not-match-bank-deposits.html">
+            <strong>Why Your 2026 Shopify 1099-K Does Not Match Bank Deposits</strong>
+            <span>Shopify Payments &amp; Sales Tax Liability</span>
+          </a>
+          <a class="guide-link-tile" href="./etsy-1099k-does-not-match-bank-deposits.html">
+            <strong>Why Your 2026 Etsy 1099-K Does Not Match Bank Deposits</strong>
+            <span>Etsy Schedule C Proof</span>
+          </a>
+          <a class="guide-link-tile" href="./amazon-1099k-reconciliation-calculator.html">
+            <strong>Amazon 1099-K Reconciliation Calculator: Stop Overpaying Taxes</strong>
+            <span>Amazon Seller Central</span>
+          </a>
+          <a class="guide-link-tile" href="./offline-a2x-alternative-2026.html">
+            <strong>The Offline A2X Alternative for 2026: $19 Once vs $348&ndash;$1,188/Year</strong>
+            <span>Stripe, Shopify, Etsy &amp; Amazon</span>
+          </a>
+          <a class="guide-link-tile" href="./2026-1099k-fee-overpayment-benchmark.html">
+            <strong>2026 1099-K Fee Overpayment Benchmark (8 Seller Profiles)</strong>
+            <span>Full Dataset &amp; Penny Proofs</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>PayoutZero</strong> &middot; <a href="https://effe88.github.io/">ClearDesk Tools</a> &middot; <a href="../index.html">Open Converter</a> &middot; <a href="../index.html?demo=1">4-Store Demo</a> &middot; <a href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a></div>
+    <div>No account required, no store passwords, zero cloud uploads</div>
+  </footer>
+</body>
+</html>
