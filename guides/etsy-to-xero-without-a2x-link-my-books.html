@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none';" />
+  <title>How to Reconcile Etsy to Xero Without A2X or Link My Books (2026 Manual Journal CSV) | PayoutZero</title>
+  <meta name="description" content="Exact 2026 guide to importing Etsy Monthly Statement CSVs into Xero Manual Journals (signed LineAmount format) without paying $17-$99/mo for A2X or Link My Books—capturing 12% Offsite Ads, transaction fees, shipping labels, and clearing deposits to $0.00." />
+  <link rel="canonical" href="https://effe88.github.io/payoutzero/guides/etsy-to-xero-without-a2x-link-my-books.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Reconcile Etsy to Xero Without A2X or Link My Books (2026 Manual Journal CSV) | PayoutZero" />
+  <meta property="og:description" content="Exact 2026 guide to importing Etsy Monthly Statement CSVs into Xero Manual Journals (signed LineAmount format) without paying $17-$99/mo for A2X or Link My Books." />
+  <meta property="og:url" content="https://effe88.github.io/payoutzero/guides/etsy-to-xero-without-a2x-link-my-books.html" />
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/jost_2.woff2" crossorigin />
+  <link rel="stylesheet" href="../fonts.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I reconcile Etsy payouts in Xero without paying monthly for A2X or Link My Books?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Create one current asset account in Xero called Etsy Clearing Account, reconcile every incoming Etsy bank feed payout to it, and import one penny-balanced Xero Manual Journal CSV per month built from Etsy's Monthly Statement CSV. Gross Sales, Refunds, 6.5% transaction fees, 3%+$0.25 processing fees, shipping labels, and 12% Offsite Ads split cleanly while Etsy Clearing zeroes to $0.00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What sign convention does Xero Manual Journal CSV require for Etsy sales and fees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Xero Manual Journal CSV uses a single signed LineAmount column instead of separate Debit and Credit columns: positive numbers are Debits (Etsy Fees, Shipping Labels, Offsite Ads, Customer Refunds, and Etsy Clearing Account deposits) and negative numbers are Credits (Gross Etsy Sales and collected Sales Tax / VAT Payable). Every journal must sum to exactly 0.00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do Etsy 12% Offsite Ads fees go missing in simple Xero spreadsheets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Etsy tags on-site Etsy Ads under Type = Marketing, but places mandatory 12% and 15% Offsite Ads charges under Type = Fee with Title = Offsite Ads fee. Filtering only Type = Marketing misses Offsite Ads unless parsed by line title."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PayoutZero — Offline Etsy to Xero Manual Journal Converter",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web Browser (Chrome, Edge, Firefox, Safari) & Chrome Extension",
+  "url": "https://effe88.github.io/payoutzero/",
+  "mainEntityOfPage": "https://effe88.github.io/payoutzero/guides/etsy-to-xero-without-a2x-link-my-books.html",
+  "description": "Offline Etsy Monthly Statement CSV to Xero Manual Journal CSV and 3-tab Excel Tax P&L converter ($19 once vs. $204-$1,188/yr cloud connectors).",
+  "offers": [
+    { "@type": "Offer", "name": "Free Preview (1 Period)", "price": "0", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "PayoutZero Pro (One-Time)", "price": "19.00", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Bookkeeper Multi-Client (One-Time)", "price": "59.00", "priceCurrency": "USD" }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #191919; --surface: #242424; --ink: #ffffff;
+      --accent: #0c7866; --accent-deep: #075246; --accent-ink: #ffffff;
+      --chapter: #d71e1e; --chapter-ink: #ffffff;
+      --paper: #f5f5f5; --paper-tile: #e5e5e3; --paper-ink: #111111;
+      --yellow: #ffe927; --yellow-ink: #111111;
+      --font-sans: 'Jost', sans-serif; --margin: clamp(20px, 3vw, 44px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; width: 100%; max-width: 100%; overflow-x: clip;
+      background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--yellow); color: var(--yellow-ink); }
+    :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+    code { font-family: monospace; font-size: 0.88em; background: #242424; color: #ffe927; padding: 2px 6px; }
+    .paper-band code { background: #e5e5e3; color: #111111; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 0 20px; border: 0; border-radius: 0;
+      font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 500;
+      text-decoration: none; cursor: pointer; background: var(--ink); color: var(--paper-ink);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .btn-accent { background: var(--accent); color: var(--accent-ink); }
+    .btn-dark { background: var(--bg); color: var(--ink); }
+    .btn-yellow { background: var(--yellow); color: var(--yellow-ink); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { background: var(--yellow); color: var(--yellow-ink); }
+      .btn-accent:hover { background: var(--accent-deep); color: var(--accent-ink); }
+      .btn-dark:hover { background: #000000; color: var(--ink); }
+    }
+    .site-header {
+      background: var(--bg); color: var(--ink); padding: 20px var(--margin);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .wordmark {
+      font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none;
+    }
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .guide-hero { background: var(--chapter); color: var(--chapter-ink); padding: 56px var(--margin) 64px; }
+    .guide-hero-inner { max-width: 1040px; }
+    .breadcrumb { font-size: 0.9375rem; margin-bottom: 20px; opacity: 0.9; }
+    .breadcrumb a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+    .guide-hero h1 {
+      margin: 0 0 18px; font-size: clamp(2rem, 4.4vw, 3.6rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.02;
+    }
+    .guide-hero .lead { margin: 0 0 28px; max-width: 62ch; font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem); }
+    .hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .paper-band { background: var(--paper); color: var(--paper-ink); padding: 64px var(--margin); }
+    .yellow-band { background: var(--yellow); color: var(--yellow-ink); padding: 64px var(--margin); }
+    .band-inner { max-width: 1040px; }
+    h2 {
+      margin: 0 0 18px; font-size: clamp(1.75rem, 3vw, 2.75rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; text-transform: uppercase;
+    }
+    .steps-ol { margin: 24px 0 0; padding-left: 24px; display: flex; flex-direction: column; gap: 14px; max-width: 68ch; }
+    .steps-ol li { padding-left: 6px; }
+    .table-wrap { overflow-x: auto; margin-top: 24px; background: #ffffff; color: #111111; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+    th {
+      text-align: left; font-size: 0.875rem; font-weight: 700; padding: 10px 12px;
+      border-bottom: 2px solid #191919; white-space: nowrap;
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid #e2e2de; vertical-align: top; }
+    tr.row-total td { background: var(--accent); color: #ffffff; font-weight: 700; }
+    .shield-note { margin-top: 20px; padding: 18px 22px; background: var(--bg); color: var(--ink); max-width: 68ch; }
+    .faq-band { padding: 44px var(--margin); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+    .faq-band--dark { background: var(--bg); color: var(--ink); }
+    .faq-band--light { background: var(--paper); color: var(--paper-ink); }
+    .faq-band h3 { grid-column: 1 / 6; margin: 0; font-size: 1.45rem; font-weight: 700; line-height: 1.15; }
+    .faq-band p { grid-column: 7 / 13; margin: 0; max-width: 58ch; }
+    @media (max-width: 820px) {
+      .faq-band { grid-template-columns: 1fr; gap: 12px; }
+      .faq-band h3, .faq-band p { grid-column: auto; }
+    }
+    .cluster-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+    @media (max-width: 720px) { .cluster-grid { grid-template-columns: 1fr; } }
+    .guide-link-tile {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      padding: 22px; background: var(--paper-tile); color: var(--paper-ink);
+      text-decoration: none; transition: background-color 180ms ease, color 180ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .guide-link-tile:hover { background: var(--bg); color: var(--ink); }
+    }
+    .guide-link-tile strong { font-size: 1.15rem; line-height: 1.25; }
+    .guide-link-tile span { font-size: 0.9375rem; opacity: 0.8; }
+    .site-footer {
+      background: var(--accent); color: var(--accent-ink); padding: 40px var(--margin);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.9375rem;
+    }
+    .site-footer a { color: #ffffff; text-underline-offset: 0.2em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">PayoutZero</a>
+    <div class="nav-actions">
+      <a class="btn btn-accent" href="../index.html?demo=1">Load 4-Store Sample</a>
+      <a class="btn" href="../index.html">Open Offline Converter</a>
+      <a class="btn" href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a>
+      <a class="btn" href="../samples/payoutzero_2026_tax_pack.xlsx" download="payoutzero_2026_tax_pack.xlsx">Download Sample Excel (.xlsx)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="guide-hero">
+      <div class="guide-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">PayoutZero</a> / <span>Etsy to Xero Reconciliation</span>
+        </nav>
+        <h1>How to Reconcile Etsy to Xero Without A2X or Link My Books (2026 Manual Journal CSV)</h1>
+        <p class="lead">You do not need a $17&ndash;$99/month cloud connector to get clean Etsy books in Xero. Export your official Etsy Monthly Statement CSV, route bank payouts through one Etsy Clearing Account, and import a single penny-balanced Xero Manual Journal CSV every month—zero store logins, zero order-tier fees.</p>
+        <div class="hero-cta-row">
+          <a class="btn btn-dark" href="../index.html">Open Offline Converter</a>
+          <a class="btn" href="../index.html?demo=1">Test With 4-Store Sample</a>
+          <a class="btn" href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a>
+          <a class="btn btn-yellow" href="../samples/payoutzero_2026_tax_pack.xlsx" download="payoutzero_2026_tax_pack.xlsx">Download Sample Tax Pack (.xlsx)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="yellow-band">
+      <div class="band-inner">
+        <h2>Exact Xero Manual Journal CSV Schema (Signed LineAmount Format)</h2>
+        <p style="max-width:68ch;">Unlike QuickBooks Online, Xero Manual Journal CSV imports require a single signed <code>LineAmount</code> column: <strong>negative numbers are Credits</strong> (Gross Etsy Sales) and <strong>positive numbers are Debits</strong> (Refunds, Selling Fees, Shipping Labels, Offsite Ads, and Net Clearing Deposits). Below is a complete, cent-exact annual Etsy Scaling Shop bridge ($65,000.00 gross) that sums to exactly <code>0.00</code>:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>*Narration</th>
+                <th>*Date</th>
+                <th>*Description</th>
+                <th>*AccountCode</th>
+                <th>*TaxRate</th>
+                <th>*Amount (Signed)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Etsy 2026 Reconciliation</td>
+                <td>2026-12-31</td>
+                <td>Etsy Gross Sales (Matches 1099-K Box 1a)</td>
+                <td>200 (Sales)</td>
+                <td>Tax Exempt</td>
+                <td><strong>-65000.00</strong></td>
+              </tr>
+              <tr>
+                <td>Etsy 2026 Reconciliation</td>
+                <td>2026-12-31</td>
+                <td>Customer Refunds &amp; Returns</td>
+                <td>205 (Refunds)</td>
+                <td>Tax Exempt</td>
+                <td>1594.60</td>
+              </tr>
+              <tr>
+                <td>Etsy 2026 Reconciliation</td>
+                <td>2026-12-31</td>
+                <td>6.5% Tx + 3%+$0.25 Processing + $0.20 Listing</td>
+                <td>404 (Selling Fees)</td>
+                <td>Tax Exempt</td>
+                <td>6349.60</td>
+              </tr>
+              <tr>
+                <td>Etsy 2026 Reconciliation</td>
+                <td>2026-12-31</td>
+                <td>USPS / UPS Etsy Shipping Labels</td>
+                <td>425 (Postage &amp; Shipping)</td>
+                <td>Tax Exempt</td>
+                <td>5332.14</td>
+              </tr>
+              <tr>
+                <td>Etsy 2026 Reconciliation</td>
+                <td>2026-12-31</td>
+                <td>12% Mandatory Offsite Ads + Etsy Ads</td>
+                <td>400 (Advertising)</td>
+                <td>Tax Exempt</td>
+                <td>3530.31</td>
+              </tr>
+              <tr>
+                <td>Etsy 2026 Reconciliation</td>
+                <td>2026-12-31</td>
+                <td>Net Etsy Payouts Wired to Checking</td>
+                <td>610 (Etsy Clearing)</td>
+                <td>Tax Exempt</td>
+                <td>48193.35</td>
+              </tr>
+              <tr class="row-total">
+                <td colspan="5">Xero Journal Balance Verification (Sum of All Signed LineAmounts)</td>
+                <td>0.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="shield-note">
+          <strong>Watch Out for Hidden 12% Offsite Ads:</strong> In Etsy's Monthly Statement CSV, Etsy Ads appear under <code>Type = Marketing</code>, but mandatory 12%&ndash;15% Offsite Ads appear under <code>Type = Fee</code> (<code>Title = Offsite Ads fee</code>). PayoutZero splits them automatically so your Xero P&amp;L and tax return never lose thousands in advertising deductions.
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-band">
+      <div class="band-inner">
+        <h2>4-Step Offline Etsy to Xero Workflow (Zero Monthly Subscription)</h2>
+        <ol class="steps-ol">
+          <li><strong>Create One Current Asset Account in Xero:</strong> Open <em>Accounting &rarr; Chart of Accounts</em> and add <code>Etsy Clearing Account</code> (enable payments to this account). Code every incoming Etsy payout on your Xero bank feed directly to <code>Etsy Clearing Account</code>.</li>
+          <li><strong>Download Etsy Monthly Statement CSVs:</strong> In Etsy Shop Manager, open <em>Finances &rarr; Monthly Statements</em> and export your monthly CSV files for the quarter or full year.</li>
+          <li><strong>Convert Offline on Your Own Computer:</strong> Drop all 12 Etsy CSVs straight into PayoutZero—everything runs locally on your computer with zero Etsy or Xero passwords and zero cloud uploads. Verify the <code>$0.00</code> reconciliation bridge instantly.</li>
+          <li><strong>Import Into Xero Manual Journals:</strong> Go to <em>Accounting &rarr; Manual Journals &rarr; Import</em>, upload the generated Xero CSV, and confirm <code>Etsy Clearing Account</code> zeroes cleanly to <code>$0.00</code> (or equals exact end-of-month deposits in transit).</li>
+        </ol>
+      </div>
+    </section>
+
+    <section aria-label="Frequently asked questions">
+      <article class="faq-band faq-band--dark">
+        <h3>How much does PayoutZero cost compared to A2X or Link My Books for Xero?</h3>
+        <p>Link My Books starts at $17&ndash;$99/month ($204&ndash;$1,188/year) and A2X starts at $29&ndash;$99/month per channel ($348&ndash;$1,188/year). PayoutZero includes a free 1-period preview and unlocks unlimited 12-month merges for <strong>$19 one-time</strong> (or <strong>$59 one-time</strong> for bookkeepers handling unlimited client stores).</p>
+      </article>
+      <article class="faq-band faq-band--light">
+        <h3>Does this work for UK Self Assessment, VAT-registered, and Australian GST Etsy sellers in Xero?</h3>
+        <p>Yes. PayoutZero parses multi-currency Etsy statements cleanly on your computer and maps every Xero line with editable account codes and tax rates so UK, US, Canadian, and Australian sellers and bookkeepers can import straight into Xero without manual sign flipping.</p>
+      </article>
+      <article class="faq-band faq-band--dark">
+        <h3>Can I test the Xero CSV and 3-tab Excel Tax Pack before paying $19?</h3>
+        <p>Yes. Load our built-in 4-store sample or drop one real month of your own Etsy Monthly Statement CSV to inspect the balanced Xero Manual Journal CSV and download our unlocked sample Excel workbook completely free.</p>
+      </article>
+    </section>
+
+    <section class="paper-band">
+      <div class="band-inner">
+        <h2>More 2026 Xero &amp; Etsy Reconciliation Guides</h2>
+        <div class="cluster-grid">
+          <a class="guide-link-tile" href="./shopify-payouts-to-xero-csv.html">
+            <strong>Shopify Payouts to Xero Manual Journal CSV</strong>
+            <span>Sales Tax Payable &amp; Clearing Guide</span>
+          </a>
+          <a class="guide-link-tile" href="./amazon-fba-settlement-to-xero.html">
+            <strong>Amazon FBA Settlement to Xero Without A2X</strong>
+            <span>FBA Fees, Refunds &amp; Clearing Account</span>
+          </a>
+          <a class="guide-link-tile" href="./etsy-offsite-ads-fee-deduction-guide.html">
+            <strong>Etsy 12% Offsite Ads Tax Deduction Guide</strong>
+            <span>Fix the Hidden Type=Fee Classification</span>
+          </a>
+          <a class="guide-link-tile" href="./link-my-books-synder-alternative-one-time.html">
+            <strong>Best Offline Link My Books &amp; Synder Alternative</strong>
+            <span>$19 Once vs. $204&ndash;$2,388/Yr</span>
+          </a>
+          <a class="guide-link-tile" href="./etsy-1099k-does-not-match-bank-deposits.html">
+            <strong>Why Your 2026 Etsy 1099-K Does Not Match Bank Deposits</strong>
+            <span>Schedule C &amp; Clearing Bridge</span>
+          </a>
+          <a class="guide-link-tile" href="./uk-self-assessment-etsy-csv.html">
+            <strong>UK Self Assessment Etsy CSV Bookkeeping Guide</strong>
+            <span>HMRC Gross Income &amp; Fee Deductions</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>PayoutZero</strong> &middot; <a href="https://effe88.github.io/">ClearDesk Tools</a> &middot; <a href="../index.html">Open Converter</a> &middot; <a href="../index.html?demo=1">4-Store Demo</a> &middot; <a href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a></div>
+    <div>No account required, no store passwords, zero cloud uploads</div>
+  </footer>
+</body>
+</html>
