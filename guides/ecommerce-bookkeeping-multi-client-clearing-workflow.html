@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none';" />
+  <title>E-Commerce Bookkeeping Workflow for Multi-Client Firms ($59 Once vs. Per-Store Subscriptions) | PayoutZero</title>
+  <meta name="description" content="How solo bookkeepers and CAS firms reconcile 5 to 50+ Etsy, Shopify, Amazon, and Stripe clients in QuickBooks Online &amp; Xero without paying $204-$1,188/yr per store for A2X, Link My Books, or Synder." />
+  <link rel="canonical" href="https://effe88.github.io/payoutzero/guides/ecommerce-bookkeeping-multi-client-clearing-workflow.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="E-Commerce Bookkeeping Workflow for Multi-Client Firms ($59 Once vs. Per-Store Subscriptions) | PayoutZero" />
+  <meta property="og:description" content="Reconcile unlimited Etsy, Shopify, Amazon, and Stripe client stores into penny-balanced QuickBooks Online &amp; Xero journals offline on your own computer for $59 once." />
+  <meta property="og:url" content="https://effe88.github.io/payoutzero/guides/ecommerce-bookkeeping-multi-client-clearing-workflow.html" />
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/jost_2.woff2" crossorigin />
+  <link rel="stylesheet" href="../fonts.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How can bookkeepers reconcile multiple Etsy, Shopify, Amazon, and Stripe clients without per-store monthly fees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Instead of paying $17 to $99/month per client store for cloud connectors like A2X, Link My Books, or Synder, bookkeepers can collect monthly or annual platform CSV exports and run them through an offline converter like PayoutZero ($59 one-time Bookkeeper Pass for unlimited client stores) to generate standardized 7-column QuickBooks Online CSVs, signed Xero Manual Journals, and 3-tab CPA Excel Tax P&L workbooks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do small-business bookkeepers prefer offline CSV clearing journals over live store sync apps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Offline clearing journals eliminate broken cloud token reconnects, prevent order-volume billing tier shocks during Q4, avoid per-order QuickBooks clutter, keep client financial CSVs strictly on the firm's own computer, and let firms accept messy Q1 catch-up cleanups without waiting on client store passwords."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the $59 PayoutZero Bookkeeper Pass cap the number of clients or annual 1099-K files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The $59 one-time Bookkeeper Pass covers unlimited client stores, unlimited monthly or 12-month batch merges, and unlimited QuickBooks Online, Xero, and Excel exports across Etsy, Shopify, Amazon Seller Central, and Stripe."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PayoutZero Bookkeeper Edition — Unlimited Client E-Commerce Converter",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web Browser (Chrome, Edge, Firefox, Safari) & Chrome Extension",
+  "url": "https://effe88.github.io/payoutzero/",
+  "mainEntityOfPage": "https://effe88.github.io/payoutzero/guides/ecommerce-bookkeeping-multi-client-clearing-workflow.html",
+  "description": "One-time $59 offline multi-client converter turning Etsy, Shopify, Amazon, and Stripe CSVs into penny-balanced QuickBooks Online & Xero journals and 3-tab Excel Tax Packs.",
+  "offers": [
+    { "@type": "Offer", "name": "Free Preview (1 Period)", "price": "0", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "PayoutZero Pro (Single Seller)", "price": "19.00", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Bookkeeper Unlimited-Client Pass", "price": "59.00", "priceCurrency": "USD" }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #191919; --surface: #242424; --ink: #ffffff;
+      --accent: #0c7866; --accent-deep: #075246; --accent-ink: #ffffff;
+      --chapter: #d71e1e; --chapter-ink: #ffffff;
+      --paper: #f5f5f5; --paper-tile: #e5e5e3; --paper-ink: #111111;
+      --yellow: #ffe927; --yellow-ink: #111111;
+      --font-sans: 'Jost', sans-serif; --margin: clamp(20px, 3vw, 44px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; width: 100%; max-width: 100%; overflow-x: clip;
+      background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--yellow); color: var(--yellow-ink); }
+    :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+    code { font-family: monospace; font-size: 0.88em; background: #242424; color: #ffe927; padding: 2px 6px; }
+    .paper-band code { background: #e5e5e3; color: #111111; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 0 20px; border: 0; border-radius: 0;
+      font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 500;
+      text-decoration: none; cursor: pointer; background: var(--ink); color: var(--paper-ink);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .btn-accent { background: var(--accent); color: var(--accent-ink); }
+    .btn-dark { background: var(--bg); color: var(--ink); }
+    .btn-yellow { background: var(--yellow); color: var(--yellow-ink); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { background: var(--yellow); color: var(--yellow-ink); }
+      .btn-accent:hover { background: var(--accent-deep); color: var(--accent-ink); }
+      .btn-dark:hover { background: #000000; color: var(--ink); }
+    }
+    .site-header {
+      background: var(--bg); color: var(--ink); padding: 20px var(--margin);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .wordmark {
+      font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none;
+    }
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .guide-hero { background: var(--chapter); color: var(--chapter-ink); padding: 56px var(--margin) 64px; }
+    .guide-hero-inner { max-width: 1040px; }
+    .breadcrumb { font-size: 0.9375rem; margin-bottom: 20px; opacity: 0.9; }
+    .breadcrumb a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+    .guide-hero h1 {
+      margin: 0 0 18px; font-size: clamp(2rem, 4.4vw, 3.6rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.02;
+    }
+    .guide-hero .lead { margin: 0 0 28px; max-width: 62ch; font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem); }
+    .hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .paper-band { background: var(--paper); color: var(--paper-ink); padding: 64px var(--margin); }
+    .yellow-band { background: var(--yellow); color: var(--yellow-ink); padding: 64px var(--margin); }
+    .band-inner { max-width: 1040px; }
+    h2 {
+      margin: 0 0 18px; font-size: clamp(1.75rem, 3vw, 2.75rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; text-transform: uppercase;
+    }
+    .steps-ol { margin: 24px 0 0; padding-left: 24px; display: flex; flex-direction: column; gap: 14px; max-width: 68ch; }
+    .steps-ol li { padding-left: 6px; }
+    .table-wrap { overflow-x: auto; margin-top: 24px; background: #ffffff; color: #111111; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+    th {
+      text-align: left; font-size: 0.875rem; font-weight: 700; padding: 10px 12px;
+      border-bottom: 2px solid #191919; white-space: nowrap;
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid #e2e2de; vertical-align: top; }
+    tr.row-total td { background: var(--accent); color: #ffffff; font-weight: 700; }
+    .shield-note { margin-top: 20px; padding: 18px 22px; background: var(--bg); color: var(--ink); max-width: 68ch; }
+    .faq-band { padding: 44px var(--margin); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+    .faq-band--dark { background: var(--bg); color: var(--ink); }
+    .faq-band--light { background: var(--paper); color: var(--paper-ink); }
+    .faq-band h3 { grid-column: 1 / 6; margin: 0; font-size: 1.45rem; font-weight: 700; line-height: 1.15; }
+    .faq-band p { grid-column: 7 / 13; margin: 0; max-width: 58ch; }
+    @media (max-width: 820px) {
+      .faq-band { grid-template-columns: 1fr; gap: 12px; }
+      .faq-band h3, .faq-band p { grid-column: auto; }
+    }
+    .cluster-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+    @media (max-width: 720px) { .cluster-grid { grid-template-columns: 1fr; } }
+    .guide-link-tile {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      padding: 22px; background: var(--paper-tile); color: var(--paper-ink);
+      text-decoration: none; transition: background-color 180ms ease, color 180ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .guide-link-tile:hover { background: var(--bg); color: var(--ink); }
+    }
+    .guide-link-tile strong { font-size: 1.15rem; line-height: 1.25; }
+    .guide-link-tile span { font-size: 0.9375rem; opacity: 0.8; }
+    .site-footer {
+      background: var(--accent); color: var(--accent-ink); padding: 40px var(--margin);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.9375rem;
+    }
+    .site-footer a { color: #ffffff; text-underline-offset: 0.2em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">PayoutZero</a>
+    <div class="nav-actions">
+      <a class="btn btn-accent" href="../index.html?demo=1">Load 4-Store Sample</a>
+      <a class="btn" href="../index.html">Open Offline Converter</a>
+      <a class="btn" href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a>
+      <a class="btn" href="../samples/payoutzero_2026_tax_pack.xlsx" download="payoutzero_2026_tax_pack.xlsx">Download Sample Excel (.xlsx)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="guide-hero">
+      <div class="guide-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">PayoutZero</a> / <span>Bookkeeper &amp; CAS Firm Workflow</span>
+        </nav>
+        <h1>Multi-Client E-Commerce Bookkeeping Without Per-Store Subscriptions ($59 Once)</h1>
+        <p class="lead">Managing 5 to 25 small Etsy, Shopify, Amazon, and Stripe clients gets crushed by per-store connector bills ($204&ndash;$1,188/year per channel) and broken cloud logins during Q1 1099-K catch-ups. Here is the standardized offline clearing-account SOP firms use to close every client cleanly to <code>$0.00</code>.</p>
+        <div class="hero-cta-row">
+          <a class="btn btn-dark" href="../index.html">Open Offline Converter</a>
+          <a class="btn" href="../index.html?demo=1">Inspect 4-Store Sample</a>
+          <a class="btn" href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a>
+          <a class="btn btn-yellow" href="../samples/payoutzero_2026_tax_pack.xlsx" download="payoutzero_2026_tax_pack.xlsx">Download Sample Tax Pack (.xlsx)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="yellow-band">
+      <div class="band-inner">
+        <h2>Annual Firm Margin Comparison: 10 E-Commerce Clients (15 Active Channels)</h2>
+        <p style="max-width:68ch;">Small sellers doing $25k&ndash;$200k/year often refuse to add $40&ndash;$100/month in third-party app fees on top of a bookkeeping retainer—leaving firms to either absorb the subscription cost or burn hours fixing manual pivot tables.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Practice Stack</th>
+                <th>Cost Across 15 Client Channels / Yr</th>
+                <th>Q1 12-Month Catch-Up Friction</th>
+                <th>Client Data Security</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Per-Store Cloud Connectors</strong> (A2X / Link My Books / Synder)</td>
+                <td>$3,060&ndash;$14,850 / year</td>
+                <td>Historical backfill tiers + chasing client store logins &amp; expired tokens</td>
+                <td>Third-party cloud storage + live read/write accounting links</td>
+              </tr>
+              <tr>
+                <td><strong>Manual Excel Pivot Tables</strong></td>
+                <td>$0 software (1.5&ndash;3 hrs/client/mo labor)</td>
+                <td>Easy to miss Etsy <code>Type=Fee</code> Offsite Ads, Amazon 7-line preamble, or unrefunded Stripe fees</td>
+                <td>Local files, but high formula-error &amp; sign-flip risk</td>
+              </tr>
+              <tr class="row-total">
+                <td><strong>PayoutZero Bookkeeper Pass</strong></td>
+                <td><strong>$59 once total</strong> (unlimited clients)</td>
+                <td>Drop all 12 monthly CSVs at once &rarr; QBO CSV, Xero CSV &amp; 3-tab Excel Pack in 60 seconds</td>
+                <td><strong>100% local on firm computer</strong> &mdash; zero client logins or file uploads</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="shield-note">
+          <strong>Zero Scope Creep on Q1 Cleanup Engagements:</strong> When a new seller shows up in February with 12 months of raw Etsy, Shopify, Amazon, and Stripe CSVs and an unfiled Form 1099-K, you can reconcile the entire year to exact integer cents in minutes without asking for their Seller Central or Shopify admin passwords.
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-band">
+      <div class="band-inner">
+        <h2>Standardized 4-Step Firm Month-End Close SOP</h2>
+        <ol class="steps-ol">
+          <li><strong>Standardize Client Chart of Accounts Once:</strong> Give every e-commerce client one dedicated Clearing Account per channel (<code>Etsy Clearing</code>, <code>Shopify Clearing</code>, <code>Amazon Clearing</code>, <code>Stripe Clearing</code>) plus a Balance Sheet <code>Sales Tax Payable</code> account.</li>
+          <li><strong>Request Native CSVs in Your Monthly Portal Checklist:</strong> Clients upload their standard Monthly Statement / Payout / Date Range CSVs right alongside bank statements—zero staff password sharing.</li>
+          <li><strong>Batch-Convert Offline on Your Firm Computer:</strong> Drop each client's CSVs into PayoutZero to verify Gross Sales vs. Form 1099-K Box 1a, separate collected Sales Tax liability, isolate refunds, shipping labels, and hidden Offsite Ads fees, and confirm <code>$0.00</code> debit/credit equilibrium.</li>
+          <li><strong>Deliver Audit-Ready Workpapers:</strong> Import the 7-column QBO CSV or signed Xero Manual Journal CSV, verify the Clearing Account ties to exact payouts in transit, and archive the 3-tab Excel Tax P&amp;L workbook in the client's year-end CPA binder.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section aria-label="Frequently asked questions">
+      <article class="faq-band faq-band--dark">
+        <h3>Does the $59 Bookkeeper Pass really cover unlimited client stores?</h3>
+        <p>Yes. Pay $59 once and run unlimited client CSVs across Etsy, Shopify, Amazon Seller Central, and Stripe—whether you manage 3 seasonal shops or 40 e-commerce retainers—with zero per-client renewals or order-volume tier jumps.</p>
+      </article>
+      <article class="faq-band faq-band--light">
+        <h3>Can I verify the QuickBooks Online, Xero, and Excel outputs before buying?</h3>
+        <p>Yes. Click <em>Load 4-Store Sample</em> or drop one full real client period to inspect every journal line and download our unlocked sample 3-tab Excel Tax Pack (.xlsx) completely free with zero signup.</p>
+      </article>
+      <article class="faq-band faq-band--dark">
+        <h3>Are client CSVs ever sent to a cloud server?</h3>
+        <p>Never. Every calculation and export runs strictly inside your browser on your own firm workstation—zero files leave your machine, keeping client tax data private for CPA and CAS compliance.</p>
+      </article>
+    </section>
+
+    <section class="paper-band">
+      <div class="band-inner">
+        <h2>Channel-Specific 2026 Firm Reference Guides</h2>
+        <div class="cluster-grid">
+          <a class="guide-link-tile" href="./etsy-to-xero-without-a2x-link-my-books.html">
+            <strong>Etsy to Xero Without A2X or Link My Books</strong>
+            <span>Signed Xero Manual Journal CSV</span>
+          </a>
+          <a class="guide-link-tile" href="./link-my-books-synder-alternative-one-time.html">
+            <strong>Link My Books &amp; Synder One-Time Alternative</strong>
+            <span>Full 2026 Connector Cost Breakdown</span>
+          </a>
+          <a class="guide-link-tile" href="./shopify-1099k-does-not-match-bank-deposits.html">
+            <strong>Shopify 1099-K vs. Bank Deposits Bridge</strong>
+            <span>Sales Tax Liability &amp; Refund Fees</span>
+          </a>
+          <a class="guide-link-tile" href="./amazon-date-range-report-to-quickbooks-online.html">
+            <strong>Amazon Date Range Report to QuickBooks Online</strong>
+            <span>7-Line Preamble &amp; Facilitator Tax</span>
+          </a>
+          <a class="guide-link-tile" href="./stripe-1099k-does-not-match-bank-deposits.html">
+            <strong>Stripe 1099-K Reconciliation in QBO &amp; Xero</strong>
+            <span>Retained Card Fees &amp; Transit Cutoffs</span>
+          </a>
+          <a class="guide-link-tile" href="./2026-1099k-fee-overpayment-benchmark.html">
+            <strong>2026 1099-K Benchmark (8 Client Profiles, 13,850 Rows)</strong>
+            <span>Auditable Math &amp; Raw CSV Proofs</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>PayoutZero</strong> &middot; <a href="https://effe88.github.io/">ClearDesk Tools</a> &middot; <a href="../index.html">Open Converter</a> &middot; <a href="../index.html?demo=1">4-Store Demo</a> &middot; <a href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a></div>
+    <div>No account required, no client store passwords, zero cloud uploads</div>
+  </footer>
+</body>
+</html>
