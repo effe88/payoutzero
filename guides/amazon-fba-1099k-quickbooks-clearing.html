@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none';" />
+  <title>Amazon Tax Central &amp; Deferred Transactions (2026): Reconcile 1099-K to QuickBooks &amp; Xero | PayoutZero</title>
+  <meta name="description" content="Fix the exact gap between Amazon Tax Central Form 1099-K Box 1a and checking deposits in QuickBooks Online or Xero. Reconcile DD+7 Deferred Transactions, account-level reserves, Marketplace Facilitator tax, and FBA fees offline." />
+  <link rel="canonical" href="https://effe88.github.io/payoutzero/guides/amazon-fba-1099k-quickbooks-clearing.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Amazon Tax Central &amp; Deferred Transactions (2026): Reconcile 1099-K to QuickBooks &amp; Xero" />
+  <meta property="og:description" content="Reconcile Amazon Tax Central Form 1099-K Box 1a, DD+7 Deferred Transactions, account reserves, and FBA fees into QuickBooks Online &amp; Xero without paying $348–$1,188/yr for A2X or Link My Books." />
+  <meta property="og:url" content="https://effe88.github.io/payoutzero/guides/amazon-fba-1099k-quickbooks-clearing.html" />
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/jost_2.woff2" crossorigin />
+  <link rel="stylesheet" href="../fonts.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does my Amazon Tax Central Form 1099-K not match my bank payouts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Amazon Tax Central Form 1099-K Box 1a reports unadjusted gross sales before Referral Fees (8%–15%), FBA Fulfillment Fees, Storage Fees, Sponsored Products PPC ads, Refunds, Marketplace Facilitator tax, and late-December Deferred Transactions held under Amazon's DD+7 delivery reserve policy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I record Amazon Deferred Transactions and Account-Level Reserves in QuickBooks Online or Xero?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Never book held or released Amazon reserves to Sales Income. Track all bi-weekly payouts and ending Deferred Transactions inside a dedicated Amazon Clearing Account (Asset) so your ending clearing balance equals the exact funds held in transit on month-end."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I reconcile Amazon Seller Central CSVs to QuickBooks and Xero without paying monthly for A2X or Link My Books?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Export your Seller Central Date Range Transaction CSV and convert it locally on your computer with PayoutZero ($19 once for sellers, $59 once for bookkeepers with unlimited clients) into cent-balanced QuickBooks Online CSVs, signed Xero Manual Journals, and a 3-tab 1099-K Excel workbook."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PayoutZero",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web Browser (Chrome, Edge, Firefox, Safari) & Chrome Extension",
+  "url": "https://effe88.github.io/payoutzero/",
+  "description": "100% offline browser-based e-commerce accounting converter turning Amazon Seller Central, Etsy, Shopify, and Stripe CSVs into cent-balanced QuickBooks Online & Xero journals and 1099-K Tax P&L Excel workbooks.",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free Tier (1 Period)",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "PayoutZero Pro (2026 Tax Pass)",
+      "price": "19.00",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Bookkeeper Multi-Client",
+      "price": "59.00",
+      "priceCurrency": "USD"
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #191919;
+      --surface: #242424;
+      --ink: #ffffff;
+      --accent: #0c7866;
+      --accent-deep: #075246;
+      --accent-ink: #ffffff;
+      --chapter: #ffe927;
+      --chapter-ink: #111111;
+      --paper: #f5f5f5;
+      --paper-tile: #e5e5e3;
+      --paper-ink: #111111;
+      --yellow: #ffe927;
+      --yellow-ink: #111111;
+      --font-sans: 'Jost', sans-serif;
+      --margin: clamp(20px, 3vw, 44px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; width: 100%; max-width: 100%; overflow-x: clip;
+      background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--yellow); color: var(--yellow-ink); }
+    :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+    code {
+      font-family: monospace; font-size: 0.88em;
+      background: #242424; color: #ffe927; padding: 2px 6px;
+    }
+    .paper-band code { background: #e5e5e3; color: #111111; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 0 20px; border: 0; border-radius: 0;
+      font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 500;
+      text-decoration: none; cursor: pointer;
+      background: var(--ink); color: var(--paper-ink);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .btn-accent { background: var(--accent); color: var(--accent-ink); }
+    .btn-dark { background: var(--bg); color: var(--ink); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { background: var(--yellow); color: var(--yellow-ink); }
+      .btn-accent:hover { background: var(--accent-deep); color: var(--accent-ink); }
+      .btn-dark:hover { background: #000000; color: var(--ink); }
+    }
+    .site-header {
+      background: var(--bg); color: var(--ink);
+      padding: 20px var(--margin);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .wordmark {
+      font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none;
+    }
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .guide-hero {
+      background: var(--chapter); color: var(--chapter-ink);
+      padding: 56px var(--margin) 64px;
+    }
+    .guide-hero-inner { max-width: 1040px; }
+    .breadcrumb { font-size: 0.9375rem; margin-bottom: 20px; opacity: 0.9; }
+    .breadcrumb a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+    .guide-hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 4.4vw, 3.5rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.03;
+    }
+    .guide-hero .lead { margin: 0 0 28px; max-width: 64ch; font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem); }
+    .hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .paper-band { background: var(--paper); color: var(--paper-ink); padding: 64px var(--margin); }
+    .dark-band { background: var(--bg); color: var(--ink); padding: 64px var(--margin); }
+    .yellow-band { background: var(--yellow); color: var(--yellow-ink); padding: 64px var(--margin); }
+    .band-inner { max-width: 1040px; }
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(1.75rem, 3vw, 2.7rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.04;
+      text-transform: uppercase;
+    }
+    .steps-ol {
+      margin: 24px 0 0; padding-left: 24px;
+      display: flex; flex-direction: column; gap: 14px; max-width: 68ch;
+    }
+    .steps-ol li { padding-left: 6px; }
+    .steps-ol a { color: inherit; font-weight: 700; text-underline-offset: 0.2em; }
+    .table-wrap { overflow-x: auto; margin-top: 24px; background: #ffffff; color: #111111; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+    th {
+      text-align: left; font-size: 0.875rem; font-weight: 700; padding: 10px 12px;
+      border-bottom: 2px solid #191919; white-space: nowrap;
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid #e2e2de; vertical-align: top; }
+    th.num, td.num { text-align: right; white-space: nowrap; }
+    tr.row-total td { background: var(--accent); color: #ffffff; font-weight: 700; }
+    .shield-note {
+      margin-top: 20px; padding: 18px 22px; background: var(--bg); color: var(--ink); max-width: 68ch;
+    }
+    .compare-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 24px;
+    }
+    @media (max-width: 720px) { .compare-grid { grid-template-columns: 1fr; } }
+    .cmp-tile { padding: 28px; }
+    .cmp-tile--saas { background: var(--surface); color: var(--ink); }
+    .cmp-tile--pro { background: var(--accent); color: var(--accent-ink); }
+    .cmp-tile h3 { margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; }
+    .cmp-price { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin: 10px 0 18px; font-variant-numeric: tabular-nums; }
+    .cmp-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .faq-band {
+      padding: 44px var(--margin);
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px;
+    }
+    .faq-band--dark { background: var(--bg); color: var(--ink); }
+    .faq-band--light { background: var(--paper); color: var(--paper-ink); }
+    .faq-band h3 { grid-column: 1 / 6; margin: 0; font-size: 1.45rem; font-weight: 700; line-height: 1.15; }
+    .faq-band p { grid-column: 7 / 13; margin: 0; max-width: 58ch; }
+    @media (max-width: 820px) {
+      .faq-band { grid-template-columns: 1fr; gap: 12px; }
+      .faq-band h3, .faq-band p { grid-column: auto; }
+    }
+    .cluster-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px;
+    }
+    @media (max-width: 720px) { .cluster-grid { grid-template-columns: 1fr; } }
+    .guide-link-tile {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      padding: 22px; background: var(--paper-tile); color: var(--paper-ink);
+      text-decoration: none; transition: background-color 180ms ease, color 180ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .guide-link-tile:hover { background: var(--bg); color: var(--ink); }
+    }
+    .guide-link-tile strong { font-size: 1.15rem; line-height: 1.25; }
+    .guide-link-tile span { font-size: 0.9375rem; opacity: 0.8; }
+    .site-footer {
+      background: var(--accent); color: var(--accent-ink);
+      padding: 40px var(--margin);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      font-size: 0.9375rem;
+    }
+    .site-footer a { color: #ffffff; text-underline-offset: 0.2em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">PayoutZero</a>
+    <div class="nav-actions">
+      <a class="btn btn-accent" href="../index.html?demo=1">Load 4-Store Sample</a>
+      <a class="btn" href="../index.html">Open Offline Converter</a>
+      <a class="btn" href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="guide-hero">
+      <div class="guide-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="https://effe88.github.io/">ClearDesk Tools</a> / <a href="../index.html">PayoutZero</a> / <span>Amazon Tax Central &amp; Deferred Transactions</span>
+        </nav>
+        <h1>Amazon Tax Central &amp; Deferred Transactions (2026): Reconcile 1099-K to QuickBooks &amp; Xero</h1>
+        <p class="lead">Pulling Form 1099-K from Amazon Tax Central only to see thousands of dollars missing from your checking deposits is normal—and fixable. Close the exact gap caused by DD+7 Deferred Transactions, account-level reserves, Marketplace Facilitator tax, and FBA fees in one cent-balanced clearing journal.</p>
+        <div class="hero-cta-row">
+          <a class="btn btn-dark" href="../index.html">Open Offline Converter</a>
+          <a class="btn" href="../index.html?demo=1">Test With 4-Store Sample</a>
+          <a class="btn" href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a>
+          <a class="btn" href="../samples/payoutzero_2026_tax_pack.xlsx" download="payoutzero_2026_tax_pack.xlsx">Download Sample Excel (.xlsx)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-band">
+      <div class="band-inner">
+        <h2>4-Step Amazon Clearing Account Close (QBO &amp; Xero)</h2>
+        <p>Follow this exact workflow to reconcile Seller Central CSVs against Amazon Tax Central Form 1099-K without paying monthly for A2X or Link My Books.</p>
+        <ol class="steps-ol">
+          <li>Create one asset account in QuickBooks Online or Xero called <strong>Amazon Clearing Account</strong> and point every bi-weekly Amazon checking deposit straight to it.</li>
+          <li>In Seller Central, go to <strong>Reports → Payments → Date Range Reports → Generate Report → Transaction</strong> for each month or full tax year (and pull your <strong>Tax Document Library / Amazon Tax Central</strong> Form 1099-K for year-end cross-check).</li>
+          <li>Drop the raw CSV straight into <a href="../index.html">PayoutZero</a>—it automatically skips Amazon's 7-line header preamble, nets Marketplace Facilitator Tax to <code>$0.00</code>, and separates Referral fees, FBA fees, PPC ads, refunds, and held reserves locally on your computer.</li>
+          <li>Import one cent-balanced 7-column QuickBooks Online CSV or signed Xero Manual Journal per period. Any remaining month-end balance in <strong>Amazon Clearing Account</strong> equals your exact <strong>DD+7 Deferred Transactions &amp; Ending Reserve</strong> in transit.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="yellow-band">
+      <div class="band-inner">
+        <h2>Worked Example: $120,000 Amazon FBA 1099-K Bridge</h2>
+        <p style="max-width:68ch;">Under Amazon's Delivery Date-Based Reserve (DD+7) and B2B invoiced-order rules, late-December shipments count in this year's Form 1099-K Box 1a gross total even when cash payouts settle in January. Never book reserves to Sales Income—track them cleanly in your clearing bridge.</p>
+        <div class="table-wrap" data-ui>
+          <table>
+            <thead>
+              <tr>
+                <th>Amazon Seller Central Line Item (Annual Clearing Bridge)</th>
+                <th class="num">Amount</th>
+                <th>Schedule C / Balance Sheet Mapping</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Credit · Amazon Gross Sales (Matches Tax Central 1099-K Box 1a)</td>
+                <td class="num">+$120,000.00</td>
+                <td>Schedule C Line 1 Gross Receipts</td>
+              </tr>
+              <tr>
+                <td>Debit · Customer Refunds &amp; Promo Rebates</td>
+                <td class="num">-$6,420.00</td>
+                <td>Schedule C Line 2 Returns &amp; Allowances</td>
+              </tr>
+              <tr>
+                <td>Debit · Referral Fees (8%–15%), FBA Fulfillment &amp; Storage</td>
+                <td class="num">-$34,880.00</td>
+                <td>Schedule C Line 10 Commissions &amp; Fees</td>
+              </tr>
+              <tr>
+                <td>Debit · Amazon Sponsored Products / PPC Advertising</td>
+                <td class="num">-$9,150.00</td>
+                <td>Schedule C Line 8 Advertising</td>
+              </tr>
+              <tr>
+                <td>Debit · Dec 28–31 Deferred Transactions &amp; Account Reserve</td>
+                <td class="num">-$4,210.00</td>
+                <td>Amazon Clearing Account (Asset in Transit)</td>
+              </tr>
+              <tr class="row-total">
+                <td>Net Cash Transferred to Checking Account</td>
+                <td class="num">$65,340.00</td>
+                <td>Matches Bank Feed to $0.00 Variance</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="shield-note">
+          <strong>Account Adjustments Note.</strong> Book FBA lost/damaged inventory reimbursements to COGS Shrinkage or Other Income, carrier shipping clawbacks to Line 27 Shipping, and held/released reserves strictly inside Amazon Clearing Account—never to revenue.
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-band">
+      <div class="band-inner">
+        <h2>One-Time Offline Tool vs. Recurring Sync Subscriptions</h2>
+        <div class="compare-grid">
+          <div class="cmp-tile cmp-tile--saas">
+            <h3>A2X and Link My Books</h3>
+            <div class="cmp-price">$348 to $1,188/yr</div>
+            <ul class="cmp-list">
+              <li>Monthly per-channel fees that jump during Q4 order spikes</li>
+              <li>Requires connecting live Seller Central &amp; QBO/Xero logins</li>
+              <li>OAuth tokens break when clients rotate Seller Central 2FA</li>
+              <li>Costs $3,060–$14,850+/yr across 15+ bookkeeping clients</li>
+            </ul>
+          </div>
+          <div class="cmp-tile cmp-tile--pro">
+            <h3>PayoutZero Offline</h3>
+            <div class="cmp-price">$19 / $59 once</div>
+            <ul class="cmp-list">
+              <li>$19 once Single Seller Pro or $59 once Unlimited Bookkeeper</li>
+              <li>Handles Amazon, Etsy, Shopify &amp; Stripe CSVs together</li>
+              <li>Exports 7-column QBO CSV, signed Xero CSV &amp; 3-tab Excel</li>
+              <li>100% offline on your computer — zero store logins or uploads</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Frequently asked questions">
+      <article class="faq-band faq-band--dark">
+        <h3>Why does my Amazon Tax Central Form 1099-K not match my bank payouts?</h3>
+        <p>Amazon Tax Central Form 1099-K Box 1a reports unadjusted gross sales before Referral Fees (8%–15%), FBA Fulfillment Fees, Storage Fees, Sponsored Products PPC ads, Refunds, Marketplace Facilitator tax, and late-December Deferred Transactions held under Amazon's DD+7 delivery reserve policy.</p>
+      </article>
+      <article class="faq-band faq-band--light">
+        <h3>How should I record Amazon Deferred Transactions and Account-Level Reserves in QuickBooks Online or Xero?</h3>
+        <p>Never book held or released Amazon reserves to Sales Income. Track all bi-weekly payouts and ending Deferred Transactions inside a dedicated Amazon Clearing Account (Asset) so your ending clearing balance equals the exact funds held in transit on month-end.</p>
+      </article>
+      <article class="faq-band faq-band--dark">
+        <h3>Can I reconcile Amazon Seller Central CSVs to QuickBooks and Xero without paying monthly for A2X or Link My Books?</h3>
+        <p>Yes. Export your Seller Central Date Range Transaction CSV and convert it locally on your computer with PayoutZero ($19 once for sellers, $59 once for bookkeepers with unlimited clients) into cent-balanced QuickBooks Online CSVs, signed Xero Manual Journals, and a 3-tab 1099-K Excel workbook.</p>
+      </article>
+    </section>
+
+    <section class="paper-band">
+      <div class="band-inner">
+        <h2>Related 2026 E-Commerce Reconciliation Guides</h2>
+        <div class="cluster-grid">
+          <a class="guide-link-tile" href="./amazon-1099k-reconciliation-calculator.html">
+            <strong>Amazon 1099-K Reconciliation Calculator &amp; Tax Shield Guide</strong>
+            <span>Amazon Seller Central</span>
+          </a>
+          <a class="guide-link-tile" href="./amazon-fba-settlement-to-xero.html">
+            <strong>Import Amazon FBA Settlements into Xero Without Breaking on the 7-Line Preamble</strong>
+            <span>Amazon to Xero</span>
+          </a>
+          <a class="guide-link-tile" href="./ecommerce-bookkeeping-multi-client-clearing-workflow.html">
+            <strong>Multi-Client E-Commerce Bookkeeping SOP (Without Per-Store Connector Fees)</strong>
+            <span>For Bookkeepers ($59 Unlimited)</span>
+          </a>
+          <a class="guide-link-tile" href="./etsy-offsite-ads-fee-deduction-guide.html">
+            <strong>How to Track &amp; Deduct Etsy 12% / 15% Offsite Ads Fees on Your 2026 Taxes</strong>
+            <span>Etsy Monthly Statements</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>PayoutZero</strong> · Part of <a href="https://effe88.github.io/">ClearDesk Tools</a> · <a href="../index.html">Open Converter</a> · <a href="../index.html?demo=1">4-Store Demo</a> · <a href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a></div>
+    <div>No account required, no store passwords, zero cloud uploads</div>
+  </footer>
+</body>
+</html>
