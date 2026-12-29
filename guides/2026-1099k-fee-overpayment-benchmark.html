@@ -70,10 +70,10 @@
     },
     {
       "@type": "Question",
-      "name": "Why did you exclude Amazon Marketplace Facilitator sales tax from the 1099-K Box 1a overpayment math?",
+      "name": "How is Amazon Marketplace Facilitator sales tax treated in this Form 1099-K benchmark?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Under Marketplace Facilitator laws, Amazon collects and remits state sales tax directly ($6,341.17 in our $85,000 FBA benchmark) and excludes facilitator-withheld tax from Form 1099-K Box 1a. Excluding it from the overpayment calculation ensures our $10,142.62 estimated tax shield reflects only genuine deductible fees, FBA fulfillment, storage, PPC ads, and refunds."
+        "text": "Per Amazon Seller Central guidance (GT86AHE3YMNCB4P4), Amazon Form 1099-K Box 1a reports unadjusted gross sales including buyer-paid shipping and Marketplace Facilitator sales tax. In our $85,000 FBA benchmark, the $6,341.17 of collected-and-withheld sales tax is tracked separately as a zero-cash pass-through liability and kept out of the $10,142.62 illustrative fee-deduction sensitivity model so that figure reflects only selling fees, FBA fulfillment, storage, PPC ads, and refunds."
       }
     },
     {
@@ -81,15 +81,15 @@
       "name": "How can I verify that zero bytes leave my computer when testing these CSVs?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Download any of the four raw benchmark CSVs on this page, open the PayoutZero offline converter with Chrome or Firefox DevTools open to the Network tab (or turn off Wi-Fi), and drop the files in. Every page enforces Content-Security-Policy connect-src none at the browser level."
+        "text": "Download any of the four raw benchmark CSVs on this page, turn off Wi-Fi on your computer, and drop the files into the PayoutZero offline converter. Every journal and Excel export still completes locally with zero outbound network requests."
       }
     },
     {
       "@type": "Question",
-      "name": "How much tax is overpaid at a 28% combined Federal and Self-Employment rate when filing raw 1099-K gross?",
+      "name": "What does the illustrative 28% rate in this benchmark represent?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Across the 8 full-year 2026 profiles ($633,000.00 combined gross), omitting $138,362.08 in deductible fees, shipping labels, ads, and refunds costs an estimated $38,741.38 in unnecessary Federal income plus self-employment tax at a 28% combined marginal rate — ranging from $1,024.18 on an $18,000 Etsy craft shop to $11,247.24 on a $145,000 Etsy store."
+        "text": "It is an illustrative marginal-rate sensitivity model (not tax advice or guaranteed savings) showing the potential impact if $138,362.08 in deductible marketplace fees, shipping labels, ads, and refunds across 8 modeled profiles ($633,000.00 combined gross) were omitted. Per IRS Form 1099-K guidance, actual taxable profit depends on your complete business records, including COGS, other deductions, and filing status."
       }
     }
   ]
@@ -363,7 +363,7 @@
       <div class="band-inner band-inner--wide">
         <h2>The 8-Profile 2026 Gross-to-Net Benchmark Matrix</h2>
         <p class="prose-max">
-          Every row below comes directly from running <code>scripts/run_benchmark_study.mjs</code> against <code>core/engine.js</code> with <code>marginalTaxRate = 0.28</code> (combined Federal income + 15.3% self-employment marginal tax). <strong>Disclosure:</strong> these are modeled fee-schedule benchmarks built from published 2026 platform rates—not cherry-picked customer anecdotes—so every figure is 100% reproducible.
+          Every row below comes directly from running <code>scripts/run_benchmark_study.mjs</code> against <code>core/engine.js</code> using an illustrative <code>marginalTaxRate = 0.28</code> sensitivity assumption. <strong>Methodology Disclosure:</strong> these are synthetic, modeled fee-schedule benchmarks built from published 2026 platform rates—not customer tax returns or guaranteed tax savings. Per <a href="https://www.irs.gov/businesses/what-to-do-with-form-1099-k" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:700;">IRS Form 1099-K guidance</a>, actual taxable profit depends on your complete books (COGS, other expenses, filing status, and tax rules). A <code>$0.00</code> Diff confirms exact mathematical double-entry balance (Debits = Credits), not independent CPA attestation of every account mapping.
         </p>
 
         <div class="table-wrap" data-ui>
@@ -500,7 +500,7 @@
         </div>
 
         <div class="shield-note">
-          <strong>*Amazon Marketplace Facilitator Tax Note:</strong> In the $85,000.00 Amazon FBA CSV, buyers also paid <code>$6,341.17</code> in state sales tax that Amazon collected and immediately withheld under Marketplace Facilitator laws (netting to <code>$0.00</code> cash to the seller). Because Amazon excludes facilitator-withheld tax from Form 1099-K Box 1a, we also exclude that <code>$6,341.17</code> from the <code>$10,142.62</code> tax overpayment calculation above so the tax shield is never artificially inflated.
+          <strong>*Amazon Marketplace Facilitator Tax Note (Updated per Amazon Guidance):</strong> Under <a href="https://sellercentral.amazon.com/help/hub/reference/external/GT86AHE3YMNCB4P4" target="_blank" rel="noopener noreferrer" style="color:#ffe927;">Amazon Seller Central Form 1099-K guidance</a>, Amazon's unadjusted gross sales in Form 1099-K Box 1a <em>include</em> buyer-paid shipping and Marketplace Facilitator sales tax (<code>$6,341.17</code> in this $85,000.00 FBA CSV, collected and remitted directly by Amazon for <code>$0.00</code> net cash to the seller). Sellers must explicitly back out collected-and-withheld Marketplace Facilitator tax in their books so it does not inflate taxable income; we track it separately from the <code>$10,142.62</code> illustrative fee-deduction sensitivity model above so that figure isolates selling fees, FBA fulfillment, storage, PPC ads, and refunds.
         </div>
       </div>
     </section>
@@ -670,16 +670,16 @@
         <p>They are 100% deterministic, reproducible computational benchmarks generated from published 2026 Etsy, Shopify, Amazon FBA, and Stripe fee schedules and reconciled row-by-row in integer cents through <code>core/engine.js</code>. We publish the exact raw CSVs so any seller, bookkeeper, or CPA can verify every penny independently in Excel or browser DevTools.</p>
       </article>
       <article class="faq-band faq-band--light">
-        <h3>Why did you exclude Amazon Marketplace Facilitator sales tax from the 1099-K overpayment math?</h3>
-        <p>Under Marketplace Facilitator laws, Amazon collects and remits state sales tax directly (<code>$6,341.17</code> in our $85,000 FBA benchmark) and excludes facilitator-withheld tax from Form 1099-K Box 1a. Excluding it ensures our <code>$10,142.62</code> estimated tax shield reflects only genuine deductible fees, FBA fulfillment, storage, PPC ads, and refunds.</p>
+        <h3>How is Amazon Marketplace Facilitator sales tax treated in this 1099-K benchmark?</h3>
+        <p>Per Amazon Seller Central guidance (<code>GT86AHE3YMNCB4P4</code>), Form 1099-K Box 1a unadjusted gross sales include buyer-paid shipping and Marketplace Facilitator sales tax (<code>$6,341.17</code> in our $85,000 FBA CSV, withheld and remitted directly by Amazon). Backing out facilitator tax cleanly avoids overstating taxable revenue; we separate it from our <code>$10,142.62</code> illustrative fee-deduction sensitivity figure so that number reflects only selling fees, FBA fulfillment, storage, PPC ads, and refunds.</p>
       </article>
       <article class="faq-band faq-band--dark">
         <h3>How can I verify zero bytes leave my computer when testing these CSVs?</h3>
-        <p>Download any of the four raw benchmark CSVs above, open the PayoutZero offline converter with Chrome or Firefox DevTools open to the Network tab (or turn off Wi-Fi), and drop the files in. Every page enforces <code>Content-Security-Policy: connect-src 'none'</code> at the browser engine level.</p>
+        <p>Download any of the four raw benchmark CSVs above, turn off Wi-Fi on your computer, and drop the files into the PayoutZero offline converter. Every journal and Excel export still completes locally in milliseconds with zero network access.</p>
       </article>
       <article class="faq-band faq-band--light">
-        <h3>Why does a 28% marginal rate apply to solo sellers?</h3>
-        <p>Most US solo sellers filing Schedule C face 12%–22% Federal income tax (after QBI deduction) plus 15.3% self-employment tax (on 92.35% of net earnings, ~14.13% effective)—combining to roughly 26%–35% marginal tax on every un-deducted dollar of raw 1099-K gross.</p>
+        <h3>Why is a 28% rate used as an illustrative sensitivity model?</h3>
+        <p>Many US solo sellers filing Schedule C sit in a 12%–22% Federal income bracket plus self-employment tax, so 28% serves as a simple illustrative sensitivity assumption—not tax advice or guaranteed savings. Per IRS Form 1099-K guidance, actual tax owed always depends on complete records including COGS, other deductions, and CPA review.</p>
       </article>
     </section>
 
