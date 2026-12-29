@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none';" />
+  <title>How to Book Amazon Account Adjustments &amp; Reserves in QuickBooks &amp; Xero (2026) | PayoutZero</title>
+  <meta name="description" content="Exact QuickBooks Online and Xero journal entries for Amazon Seller Central Account Adjustments, FBA lost-inventory reimbursements, carrier shipping clawbacks, and DD+7 Account-Level Reserves with $0.00 variance." />
+  <link rel="canonical" href="https://effe88.github.io/payoutzero/guides/amazon-account-adjustments-reserves-quickbooks-xero.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Book Amazon Account Adjustments &amp; Reserves in QuickBooks &amp; Xero (2026)" />
+  <meta property="og:description" content="Stop forcing unexplained plug entries for Amazon Seller Central account adjustments and held reserves. Reconcile QBO and Xero to $0.00 offline." />
+  <meta property="og:url" content="https://effe88.github.io/payoutzero/guides/amazon-account-adjustments-reserves-quickbooks-xero.html" />
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/jost_2.woff2" crossorigin />
+  <link rel="stylesheet" href="../fonts.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you record Amazon FBA lost or damaged inventory reimbursements in QuickBooks Online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Record Amazon FBA inventory reimbursements as a credit to Cost of Goods Sold (Inventory Shrinkage / Reimbursements) or Other Income, never mixed invisibly with retail customer sales so your gross revenue stays tied cleanly to IRS Form 1099-K Box 1a."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should Amazon Account-Level Reserves be booked as an expense or sales income?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Neither. Held and released Amazon Account-Level Reserves (DD+7 delivery reserves) are Balance Sheet cash-timing transfers. Track them strictly inside a dedicated Amazon Clearing Account (Asset) so your month-end clearing balance matches Seller Central's exact unavailable balance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I handle Amazon shipping carrier adjustments without paying monthly for A2X?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Export your Seller Central Date Range Transaction CSV and drop it into PayoutZero locally on your computer. It skips Amazon's 7-line preamble, isolates shipping adjustments, FBA fees, and reserves into cent-balanced QuickBooks Online and Xero journals for $19 once (or $59 once for unlimited bookkeeper clients)."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PayoutZero",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web Browser (Chrome, Edge, Firefox, Safari) & Chrome Extension",
+  "url": "https://effe88.github.io/payoutzero/",
+  "description": "100% offline browser-based e-commerce accounting converter turning Amazon Seller Central, Etsy, Shopify, and Stripe CSVs into cent-balanced QuickBooks Online & Xero journals and 1099-K Tax P&L Excel workbooks.",
+  "offers": [
+    { "@type": "Offer", "name": "Free Tier (1 Period)", "price": "0", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "PayoutZero Pro (2026 Tax Pass)", "price": "19.00", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Bookkeeper Multi-Client", "price": "59.00", "priceCurrency": "USD" }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #191919; --surface: #242424; --ink: #ffffff; --accent: #0c7866; --accent-deep: #075246;
+      --accent-ink: #ffffff; --chapter: #ffe927; --chapter-ink: #111111; --paper: #f5f5f5;
+      --paper-tile: #e5e5e3; --paper-ink: #111111; --yellow: #ffe927; --yellow-ink: #111111;
+      --font-sans: 'Jost', sans-serif; --margin: clamp(20px, 3vw, 44px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; max-width: 100%; overflow-x: clip; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    ::selection { background: var(--yellow); color: var(--yellow-ink); }
+    code { font-family: monospace; font-size: 0.88em; background: #242424; color: #ffe927; padding: 2px 6px; }
+    .paper-band code { background: #e5e5e3; color: #111111; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border: 0; font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 500; text-decoration: none; cursor: pointer; background: var(--ink); color: var(--paper-ink); transition: background-color 180ms ease, color 180ms ease; }
+    .btn-accent { background: var(--accent); color: var(--accent-ink); }
+    .btn-dark { background: var(--bg); color: var(--ink); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { background: var(--yellow); color: var(--yellow-ink); }
+      .btn-accent:hover { background: var(--accent-deep); color: var(--accent-ink); }
+      .btn-dark:hover { background: #000000; color: var(--ink); }
+    }
+    .site-header { background: var(--bg); color: var(--ink); padding: 20px var(--margin); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .wordmark { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .guide-hero { background: var(--chapter); color: var(--chapter-ink); padding: 56px var(--margin) 64px; }
+    .guide-hero-inner { max-width: 1040px; }
+    .breadcrumb { font-size: 0.9375rem; margin-bottom: 20px; opacity: 0.9; }
+    .breadcrumb a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+    .guide-hero h1 { margin: 0 0 18px; font-size: clamp(2rem, 4.4vw, 3.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.03; }
+    .guide-hero .lead { margin: 0 0 28px; max-width: 64ch; font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem); }
+    .hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .paper-band { background: var(--paper); color: var(--paper-ink); padding: 64px var(--margin); }
+    .dark-band { background: var(--bg); color: var(--ink); padding: 64px var(--margin); }
+    .yellow-band { background: var(--yellow); color: var(--yellow-ink); padding: 64px var(--margin); }
+    .band-inner { max-width: 1040px; }
+    h2 { margin: 0 0 18px; font-size: clamp(1.75rem, 3vw, 2.7rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; text-transform: uppercase; }
+    .steps-ol { margin: 24px 0 0; padding-left: 24px; display: flex; flex-direction: column; gap: 14px; max-width: 68ch; }
+    .steps-ol li { padding-left: 6px; }
+    .table-wrap { overflow-x: auto; margin-top: 24px; background: #ffffff; color: #111111; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-size: 0.875rem; font-weight: 700; padding: 10px 12px; border-bottom: 2px solid #191919; white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid #e2e2de; vertical-align: top; }
+    tr.row-total td { background: var(--accent); color: #ffffff; font-weight: 700; }
+    .shield-note { margin-top: 20px; padding: 18px 22px; background: var(--bg); color: var(--ink); max-width: 68ch; }
+    .faq-band { padding: 44px var(--margin); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+    .faq-band--dark { background: var(--bg); color: var(--ink); }
+    .faq-band--light { background: var(--paper); color: var(--paper-ink); }
+    .faq-band h3 { grid-column: 1 / 6; margin: 0; font-size: 1.45rem; font-weight: 700; line-height: 1.15; }
+    .faq-band p { grid-column: 7 / 13; margin: 0; max-width: 58ch; }
+    @media (max-width: 820px) { .faq-band { grid-template-columns: 1fr; gap: 12px; } .faq-band h3, .faq-band p { grid-column: auto; } }
+    .cluster-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+    @media (max-width: 720px) { .cluster-grid { grid-template-columns: 1fr; } }
+    .guide-link-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 22px; background: var(--paper-tile); color: var(--paper-ink); text-decoration: none; transition: background-color 180ms ease, color 180ms ease; }
+    @media (hover: hover) and (pointer: fine) { .guide-link-tile:hover { background: var(--bg); color: var(--ink); } }
+    .guide-link-tile strong { font-size: 1.15rem; line-height: 1.25; }
+    .guide-link-tile span { font-size: 0.9375rem; opacity: 0.8; }
+    .site-footer { background: var(--accent); color: var(--accent-ink); padding: 40px var(--margin); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.9375rem; }
+    .site-footer a { color: #ffffff; text-underline-offset: 0.2em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">PayoutZero</a>
+    <div class="nav-actions">
+      <a class="btn btn-accent" href="../index.html?demo=1">Load 4-Store Sample</a>
+      <a class="btn" href="../index.html">Open Offline Converter</a>
+      <a class="btn" href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="guide-hero">
+      <div class="guide-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="https://effe88.github.io/">ClearDesk Tools</a> / <a href="../index.html">PayoutZero</a> / <span>Amazon Account Adjustments &amp; Reserves</span>
+        </nav>
+        <h1>How to Book Amazon Account Adjustments &amp; Reserves in QuickBooks &amp; Xero (2026)</h1>
+        <p class="lead">Amazon Seller Central bundles FBA lost-inventory credits, carrier shipping clawbacks, and DD+7 Account-Level Reserves inside Adjustment rows. Map every line cleanly to QuickBooks Online or Xero so your clearing account balances to $0.00.</p>
+        <div class="hero-cta-row">
+          <a class="btn btn-dark" href="../index.html">Open Offline Converter</a>
+          <a class="btn" href="../index.html?demo=1">Test 4-Store Sample</a>
+          <a class="btn" href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Chrome Extension</a>
+          <a class="btn" href="../samples/payoutzero_2026_tax_pack.xlsx" download="payoutzero_2026_tax_pack.xlsx">Download Sample Excel (.xlsx)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="yellow-band">
+      <div class="band-inner">
+        <h2>Chart of Accounts Mapping: Amazon Adjustment &amp; Reserve Lines</h2>
+        <div class="table-wrap" data-ui>
+          <table>
+            <thead>
+              <tr>
+                <th>Seller Central Date Range CSV Row Type</th>
+                <th>QuickBooks / Xero Account</th>
+                <th>Statement Impact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>FBA Inventory Reimbursement (Lost / Damaged)</td>
+                <td>COGS — Inventory Shrinkage (Credit) or Other Income</td>
+                <td>P&amp;L Offset (Separate from 1099-K Gross)</td>
+              </tr>
+              <tr>
+                <td>Shipping Label / Carrier Weight Adjustment</td>
+                <td>Shipping &amp; Postage Expense (Schedule C Line 27)</td>
+                <td>Deductible Operating Expense</td>
+              </tr>
+              <tr>
+                <td>Account-Level Reserve Held / Released (DD+7)</td>
+                <td><strong>Amazon Clearing Account</strong> (Current Asset)</td>
+                <td>Balance Sheet Only (Zero P&amp;L Noise)</td>
+              </tr>
+              <tr class="row-total">
+                <td>Ending Amazon Clearing Account Balance</td>
+                <td>Matches Exact Unavailable Balance in Seller Central</td>
+                <td>$0.00 Unexplained Drift</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="shield-note">
+          <strong>Avoid Double Taxation.</strong> Booking released Amazon reserves as new Sales Income taxes the exact same order twice—once when shipped on your 1099-K and again when cash releases seven days later.
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-band">
+      <div class="band-inner">
+        <h2>3-Step Offline Monthly Close (No Per-Store Subscriptions)</h2>
+        <ol class="steps-ol">
+          <li>Export <strong>Reports → Payments → Date Range Reports → Transaction</strong> CSV from Seller Central for each month.</li>
+          <li>Drop the CSV into <a href="../index.html">PayoutZero</a> on your computer—it automatically skips Amazon's 7-line header preamble and separates gross sales, FBA fees, PPC ads, refunds, adjustments, and reserves in integer cents.</li>
+          <li>Import one cent-balanced 7-column QuickBooks Online CSV or signed Xero Manual Journal per month ($19 once for sellers, $59 once for bookkeepers with unlimited client shops).</li>
+        </ol>
+      </div>
+    </section>
+
+    <section aria-label="Frequently asked questions">
+      <article class="faq-band faq-band--dark">
+        <h3>How do you record Amazon FBA lost or damaged inventory reimbursements in QuickBooks Online?</h3>
+        <p>Record Amazon FBA inventory reimbursements as a credit to Cost of Goods Sold (Inventory Shrinkage / Reimbursements) or Other Income, never mixed invisibly with retail customer sales so your gross revenue stays tied cleanly to IRS Form 1099-K Box 1a.</p>
+      </article>
+      <article class="faq-band faq-band--light">
+        <h3>Should Amazon Account-Level Reserves be booked as an expense or sales income?</h3>
+        <p>Neither. Held and released Amazon Account-Level Reserves (DD+7 delivery reserves) are Balance Sheet cash-timing transfers. Track them strictly inside a dedicated Amazon Clearing Account (Asset) so your month-end clearing balance matches Seller Central's exact unavailable balance.</p>
+      </article>
+      <article class="faq-band faq-band--dark">
+        <h3>How do I handle Amazon shipping carrier adjustments without paying monthly for A2X?</h3>
+        <p>Export your Seller Central Date Range Transaction CSV and drop it into PayoutZero locally on your computer. It skips Amazon's 7-line preamble, isolates shipping adjustments, FBA fees, and reserves into cent-balanced QuickBooks Online and Xero journals for $19 once (or $59 once for unlimited bookkeeper clients).</p>
+      </article>
+    </section>
+
+    <section class="paper-band">
+      <div class="band-inner">
+        <h2>Related Amazon &amp; E-Commerce Guides</h2>
+        <div class="cluster-grid">
+          <a class="guide-link-tile" href="./amazon-fba-1099k-quickbooks-clearing.html">
+            <strong>Amazon Tax Central &amp; Deferred Transactions (2026) Clearing Guide</strong>
+            <span>Amazon 1099-K Bridge</span>
+          </a>
+          <a class="guide-link-tile" href="./a2x-pricing-2026-cost-breakdown.html">
+            <strong>A2X Pricing Breakdown (2026): Real 3-Year Cost vs. $19/$59 Offline Tool</strong>
+            <span>Pricing Comparison</span>
+          </a>
+          <a class="guide-link-tile" href="./amazon-date-range-report-to-quickbooks-online.html">
+            <strong>Amazon Date Range Report CSV to QuickBooks Online Mapping</strong>
+            <span>QBO Workflow</span>
+          </a>
+          <a class="guide-link-tile" href="./amazon-fba-settlement-to-xero.html">
+            <strong>Import Amazon FBA Settlements Into Xero (Signed CSV)</strong>
+            <span>Xero Manual Journal</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>PayoutZero</strong> · Part of <a href="https://effe88.github.io/">ClearDesk Tools</a> · <a href="../index.html">Open Converter</a> · <a href="../index.html?demo=1">4-Store Demo</a> · <a href="https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension</a></div>
+    <div>No account required, no store passwords, zero cloud uploads</div>
+  </footer>
+</body>
+</html>

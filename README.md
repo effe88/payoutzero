@@ -20,6 +20,7 @@ PayoutZero converts raw marketplace payout and monthly statement CSVs from **Ets
 ## 2026 Tax Season & 1099-K Clearing Guides
 - [A2X Pricing Breakdown (2026): Real 3-Year Cost vs. $19/$59 One-Time Tool](https://effe88.github.io/payoutzero/guides/a2x-pricing-2026-cost-breakdown.html)
 - [Amazon Tax Central & Deferred Transactions (2026): Reconcile 1099-K to QBO/Xero](https://effe88.github.io/payoutzero/guides/amazon-fba-1099k-quickbooks-clearing.html)
+- [How to Book Amazon Account Adjustments & DD+7 Reserves in QuickBooks & Xero](https://effe88.github.io/payoutzero/guides/amazon-account-adjustments-reserves-quickbooks-xero.html)
 - [Multi-Client E-Commerce Bookkeeping SOP ($59 Unlimited Clients)](https://effe88.github.io/payoutzero/guides/ecommerce-bookkeeping-multi-client-clearing-workflow.html)
 - [Best Offline Link My Books, Synder & A2X Alternative ($19 Once)](https://effe88.github.io/payoutzero/guides/link-my-books-synder-alternative-one-time.html)
 - [Why Your 2026 Etsy 1099-K Does Not Match Bank Deposits](https://effe88.github.io/payoutzero/guides/etsy-1099k-does-not-match-bank-deposits.html)
